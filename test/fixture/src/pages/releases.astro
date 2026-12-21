@@ -1,0 +1,26 @@
+---
+import Journal from '@locker-room-tools/web-kit/Journal.astro';
+import Timeline from '@locker-room-tools/web-kit/Timeline.astro';
+import QuickInstall from '@locker-room-tools/web-kit/QuickInstall.astro';
+
+const base = import.meta.env.BASE_URL;
+const changelog = base + 'changes/';
+const notesUrl = (tag: string) => changelog + tag + '/';
+const sample = { title: 'Changes', summary: '<markup>', date: '2026-12-01', when: '1 Dec 2026' };
+const releases = [
+  { ...sample, tag: 'candidate', prerelease: true },
+  { ...sample, tag: 'historical', archive: true },
+  { ...sample, tag: 'current', breaking: true },
+  ...['previous', 'earlier', 'oldest'].map(tag => ({ ...sample, tag })),
+];
+---
+<QuickInstall product="Example" icon={base + 'icon.svg'} installation={base + 'install/'} guide={base + 'start/'}>
+  <code>example install</code>
+</QuickInstall>
+<Journal {releases} {changelog} {notesUrl} />
+<div id="empty">
+  <Journal releases={releases.slice(0, 2)} {changelog} {notesUrl} />
+  <Timeline items={[]} {notesUrl} />
+</div>
+<Timeline items={releases.slice(0, 3)} {notesUrl} latestTag="current" all filterHref={changelog}
+  start={3} count={9} newer={changelog + 'all/'} older={changelog + 'all/3/'} />

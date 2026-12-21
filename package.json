@@ -8,6 +8,10 @@
     "NOTICE"
   ],
   "exports": {
+    "./QuickInstall.astro": "./src/QuickInstall.astro",
+    "./Journal.astro": "./src/Journal.astro",
+    "./Timeline.astro": "./src/Timeline.astro",
+    "./ReleaseMeta.astro": "./src/ReleaseMeta.astro",
     "./ProductSwitcher.astro": "./src/ProductSwitcher.astro",
     "./ThemeButton.astro": "./src/ThemeButton.astro",
     "./ThemeProvider.astro": "./src/ThemeProvider.astro",

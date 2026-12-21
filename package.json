@@ -1,0 +1,28 @@
+{
+  "name": "@locker-room-tools/web-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "src",
+    "NOTICE"
+  ],
+  "exports": {
+    "./ProductSwitcher.astro": "./src/ProductSwitcher.astro",
+    "./ThemeButton.astro": "./src/ThemeButton.astro",
+    "./ThemeProvider.astro": "./src/ThemeProvider.astro",
+    "./theme.css": "./src/theme.css"
+  },
+  "scripts": {
+    "check": "astro check --root test/fixture",
+    "test": "astro build --root test/fixture --base /preview/ && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "astro": "7.5.2",
+    "typescript": "6.0.3"
+  }
+}

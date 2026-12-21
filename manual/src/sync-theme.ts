@@ -2,6 +2,8 @@
 window.addEventListener('storage', ({ key, newValue }) => {
   if (key !== 'lrt-theme' || (newValue !== 'dark' && newValue !== 'light')) return;
   if (document.documentElement.dataset.theme !== newValue) {
-    document.querySelector<HTMLButtonElement>('[data-theme-button]')?.click();
+    const button = document.querySelector<HTMLButtonElement>('[data-theme-button]');
+    if (button) button.click();
+    else document.documentElement.dataset.theme = newValue;
   }
 });

@@ -1,0 +1,73 @@
+{
+  "synod": [
+    {
+      "tag": "v0.1.0",
+      "date": "2026-12-16",
+      "when": "16 Dec 2026",
+      "title": "A shared installation for two plugins",
+      "summary": "Codex and Claude Code can bootstrap and verify the same Synod installation. Opt in to background update checks when the MCP server starts."
+    },
+    {
+      "tag": "v0.0.2",
+      "date": "2026-12-16",
+      "when": "16 Dec 2026",
+      "title": "Compact role catalogs",
+      "summary": "Use the --compact flag to cache adaptive responses from the role catalog. The release also updates the Go toolchain used for builds."
+    },
+    {
+      "tag": "v0.0.1",
+      "date": "2026-12-16",
+      "when": "16 Dec 2026",
+      "title": "Model preferences for coding agents",
+      "summary": "Define roles in TOML and rank candidates by provider, model and reasoning effort. One synod_roles call reads the catalog."
+    }
+  ],
+  "synapse": [
+    {
+      "tag": "v0.8.0",
+      "date": "2026-12-14",
+      "when": "14 Dec 2026",
+      "title": "Trace calls across your codebase",
+      "summary": "Follow a call path, jump to a line of source and inspect several symbols in one request. Automatic watchers now share a process on macOS and Linux.",
+      "breaking": true
+    },
+    {
+      "tag": "v0.7.0",
+      "date": "2026-12-12",
+      "when": "12 Dec 2026",
+      "title": "Preview source while indexing",
+      "summary": "Breaking changes for pre-1.0 clients. After upgrading, run synapse grammars install and synapse install <agent> to refresh the managed instructions. Restart the MCP client to reload the tool descriptions. The first…",
+      "breaking": true
+    },
+    {
+      "tag": "v0.6.11",
+      "date": "2026-12-04",
+      "when": "4 Dec 2026",
+      "title": "Faster refresh after edits",
+      "summary": "Watch refreshes edited files without reparsing their dependents when the declarations used for reference resolution retain the same names, kinds, and symbol IDs."
+    }
+  ],
+  "rdt": [
+    {
+      "tag": "v2.14.0",
+      "date": "2026-12-12",
+      "when": "12 Dec 2026",
+      "title": "Find the right command",
+      "summary": "Get help for a specific command, see suggestions for misspelled presets and review a summary of the files RDT wrote."
+    },
+    {
+      "tag": "v2.13.0",
+      "date": "2026-12-12",
+      "when": "12 Dec 2026",
+      "title": "Build a linked pair of presets",
+      "summary": "Create a local catalog with a web service and a TCP probe. The provider declares its internal port. The consumer uses that port when you link the services in a named stack."
+    },
+    {
+      "tag": "v2.12.0",
+      "date": "2026-12-12",
+      "when": "12 Dec 2026",
+      "title": "Named instances in local catalogs",
+      "summary": "Local presets can now declare named instance support, storage and direct links. Use one --preset-dir for the whole stack. RDT checks every profile against that catalog, including local IDs that also exist in the…"
+    }
+  ]
+}

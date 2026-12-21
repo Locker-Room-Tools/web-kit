@@ -1,0 +1,57 @@
+---
+title: Timeline
+description: Render a changelog page with status labels, release links and pagination.
+---
+import Preview from '../../components/Preview.astro';
+
+Give each release a dated entry and a direct link to its notes. The examples show three historical entries from each project.
+
+<Preview example="timeline" />
+
+## Usage
+
+Use Timeline as the main content of a changelog page. It provides the page heading. Generate routes, apply the selected filter and slice the rows in the site's `getStaticPaths`.
+
+```astro
+---
+import Timeline from '@locker-room-tools/web-kit/Timeline.astro';
+import { changelog, notesUrl, releases, stable } from '../../releases';
+
+const { items, start, count, newer, older, all } = Astro.props;
+const hasPreview = releases.some(item => item.prerelease);
+---
+<Timeline {items} {notesUrl} {start} {count} {newer} {older} {all}
+  latestTag={stable[0]?.tag}
+  filterHref={hasPreview ? (all ? changelog : changelog + 'all/') : undefined} />
+```
+
+## Release records
+
+[Journal](../journal/) and Timeline read the same fields. Each record supplies `tag`, an ISO `date`, a human-readable `when`, `title` and `summary` as plain strings. The optional flags `breaking`, `archive` and `prerelease` control the badges. Keep full release HTML on the detail page.
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `items` | Entries for this page in display order |
+| `notesUrl` | Function mapping a tag to its detail URL |
+| `latestTag` | Latest stable tag across the entire collection |
+| `start`, `count` | Zero-based offset and total filtered count. Defaults show one page. |
+| `newer`, `older` | Optional links to adjacent pages |
+| `all`, `filterHref` | Current inclusion of pre-releases and the opposite view's URL |
+
+Omit `filterHref` when the product has no pre-releases. An empty page shows a short empty state. A later page never promotes its first entry to latest.
+
+## Release details
+
+Use the same metadata on individual release pages. Set `hideDate` only when a separate time element already displays the date.
+
+```astro
+---
+import ReleaseMeta from '@locker-room-tools/web-kit/ReleaseMeta.astro';
+import { stable } from '../../../releases';
+
+const { item } = Astro.props;
+---
+<ReleaseMeta release={item} latestTag={stable[0]?.tag} />
+```

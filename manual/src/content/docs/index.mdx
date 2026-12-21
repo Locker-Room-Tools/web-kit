@@ -1,0 +1,28 @@
+---
+title: LRT Web Kit
+head:
+  - tag: title
+    content: LRT Web Kit
+description: Shared navigation, theme controls and styles for LRT product websites.
+---
+import Preview from '../../components/Preview.astro';
+
+Build a consistent header for an LRT product site with Astro and Starlight. Try the product menu or change the theme in the live example.
+
+<Preview />
+
+## Start here
+
+[Install the kit](./installation/) in a local copy of a site. Choose the [accent colors](./colors/), add the [fonts](./typography/) and connect the [Starlight overrides](./starlight/).
+
+## Components
+
+| Component | Where it goes |
+| --- | --- |
+| [Product switcher](./product-switcher/) | Next to the product name in the header |
+| [Theme button](./theme-button/) | In the header and mobile menu |
+| [Theme provider](./theme-provider/) | In the document head, before the first paint |
+
+## What stays in the site
+
+Each product owns its logo, artwork, font files, accent pair and content. Keep installation commands, search shortcuts and release data alongside the product that ships them. The kit has no runtime dependency on another LRT site.

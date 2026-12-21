@@ -1,0 +1,20 @@
+@import '@locker-room-tools/web-kit/theme.css';
+
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url('/fonts/unbounded.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --accent: var(--synapse);
+  --synapse: light-dark(#074aca, #80caff);
+  --synod: light-dark(#ad0044, #ff85b4);
+  --rdt: light-dark(#6824c4, #d2a4ff);
+}

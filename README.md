@@ -4,6 +4,14 @@ Shared Astro components and theme styles for the Synod, Synapse and RDT Go websi
 
 Each site owns its content, artwork, accent colors and deployment. Client application libraries have a separate lifecycle.
 
+## Manual
+
+The private Astro and Starlight documentation lives in [manual](manual/). Run `npm ci` and `npm run dev` from the repository root to edit it. For the compiled site with Pagefind search, run `npm run build` followed by `npm run preview`. Open the local URL printed by Astro.
+
+The overview uses the exported components in three product previews. The theme button changes both the example and the surrounding documentation. Each preview opens destination links in a new tab.
+
+Run `npm run check:manual` and `npm run test:manual` to check types, build the docs and verify the resulting routes, search index and examples. CI runs these checks without deploying the site. [Manual artwork and font notices](manual/ASSETS.md) stay outside the package.
+
 ## Local development
 
 Use Node.js 24 and npm. The package is private. CI checks the components and builds a fixture at `/preview/` without publishing anything.

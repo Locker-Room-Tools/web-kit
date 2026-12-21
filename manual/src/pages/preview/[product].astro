@@ -1,0 +1,82 @@
+---
+import ProductSwitcher from '@locker-room-tools/web-kit/ProductSwitcher.astro';
+import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
+import ThemeProvider from '@locker-room-tools/web-kit/ThemeProvider.astro';
+import Synapse from '../../synapse.svg';
+import Synod from '../../synod.svg';
+import Rdt from '../../rdt.svg';
+import { products } from '../../products';
+import '../../styles/base.css';
+
+export function getStaticPaths() {
+  return products.map(product => ({ params: { product: product.id }, props: product }));
+}
+
+const { id, name, scene, text } = Astro.props;
+const Wordmark = { synapse: Synapse, synod: Synod, rdt: Rdt }[id];
+const base = import.meta.env.BASE_URL;
+---
+<html lang="en" style={`--accent:var(--${id})`}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <base target="_blank" />
+    <title>{name} header preview</title>
+    <ThemeProvider />
+  </head>
+  <body data-pagefind-ignore>
+    <header>
+      <img src={base + 'products/' + id + '-app.svg'} width="26" height="26" alt="" />
+      <strong>{name}</strong>
+      <ProductSwitcher current={id} />
+      <div><ThemeButton /></div>
+    </header>
+    <main>
+      <section>
+        <h1><Wordmark /></h1>
+        <p>{text}</p>
+        <a href={`https://${id}.lockertools.org/docs/`} rel="noopener">Documentation ↗</a>
+      </section>
+      <div class="world">
+        {['light', 'dark'].map(theme => (
+          <img class={theme} src={base + 'worlds/' + scene + '-' + theme + '.png'} alt="" />
+        ))}
+      </div>
+    </main>
+    <script>
+      import '../../sync-theme';
+    </script>
+  </body>
+</html>
+<style>
+  :root { --sl-nav-height: 3.65rem; }
+  body { margin: 0; color: var(--ink); background: var(--base); font: 450 1rem/1.5 Inter, sans-serif; }
+  header {
+    display: flex;
+    gap: .45rem;
+    align-items: center;
+    padding: 0 1rem;
+    height: var(--sl-nav-height);
+    border-bottom: 1px solid var(--rule);
+  }
+  strong { font: 560 .9rem Unbounded, sans-serif; letter-spacing: -.05em; }
+  header > div { margin-left: auto; }
+  main { display: grid; grid-template-columns: 48% 52%; min-height: calc(100dvh - var(--sl-nav-height) - 1px); }
+  section { align-self: center; padding: 5vw; }
+  h1 { margin: 0; width: 90%; }
+  h1 :global(svg) { display: block; width: 100%; height: auto; }
+  p { color: var(--sub); margin: 1.15rem 0; letter-spacing: -.025em; font-size: clamp(.92rem, 2.6vw, 1.1rem); }
+  a { color: var(--accent); text-decoration: none; font-weight: 620; font-size: .88rem; }
+  a:hover { text-decoration: underline; }
+  .world { position: relative; }
+  .world img { position: absolute; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+  :global([data-theme=dark]) .light, :global([data-theme=light]) .dark { display: none; }
+  @media (max-width: 32rem) {
+    main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    section { padding: 1.2rem; }
+    h1 { max-width: 10.5rem; }
+    p { margin: .55rem 0; }
+    .world { min-height: 9rem; }
+  }
+</style>

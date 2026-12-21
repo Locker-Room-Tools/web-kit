@@ -4,6 +4,12 @@ Shared Astro components and theme styles for the Synod, Synapse and RDT Go websi
 
 Each site owns its content, artwork, accent colors and deployment. Client application libraries have a separate lifecycle.
 
+## Branches and releases
+
+Start feature branches from `dev`. Use Conventional Commits and open pull requests back to `dev` for components, the Manual and tests. The checks run on pull requests.
+
+For a release, cut `release/vX.Y.Z` from `dev` and open a pull request into `main`. Merge the release back into `dev` to keep any fixes. Start urgent fixes from `main` on a `hotfix/` branch and bring them back to `dev` after merging. Tags and publication are separate, explicit steps. Merging a pull request does not publish the package or deploy the Manual.
+
 ## Manual
 
 The private Astro and Starlight documentation lives in [manual](manual/). Run `npm ci` and `npm run dev` from the repository root to edit it. For the compiled site with Pagefind search, run `npm run build` followed by `npm run preview`. Open the local URL printed by Astro.

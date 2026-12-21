@@ -1,0 +1,41 @@
+---
+title: Journal
+description: Feature a stable release on the product overview using the existing changelog data.
+---
+import Preview from '../../components/Preview.astro';
+
+Use Journal below the product introduction. It highlights the latest stable version and links to up to two earlier releases. These examples use historical snapshots.
+
+<Preview example="journal" />
+
+## Usage
+
+Pass the site's newest-first list and the same link builder used by [Timeline](../timeline/). Keep selection of local artwork in the site.
+
+```astro
+---
+import Journal from '@locker-room-tools/web-kit/Journal.astro';
+import { stable, changelog, notesUrl } from '../releases';
+
+const art = import.meta.glob<() => astroHTML.JSX.Element>(
+  '../art/*.astro', { eager: true, import: 'default' }
+);
+---
+<Journal releases={stable} {notesUrl} {changelog}
+  artwork={art['../art/' + stable[0]?.tag + '.astro']} />
+```
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `releases` | Newest-first [release records](../timeline/#release-records) |
+| `changelog` | URL of the full stable timeline |
+| `notesUrl` | Function mapping a tag to its release page |
+| `artwork` | Optional Astro illustration for the featured tag |
+
+## Release policy
+
+Journal skips archives and pre-releases. With no stable record it renders nothing. Without artwork the summary uses the full width. Add meaningful alternative text to a supplied illustration.
+
+A new release only needs the product's usual release source. The Manual fixtures do not drive the sites.

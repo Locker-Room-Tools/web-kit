@@ -1,0 +1,46 @@
+---
+import Journal from '@locker-room-tools/web-kit/Journal.astro';
+import Timeline from '@locker-room-tools/web-kit/Timeline.astro';
+import ThemeProvider from '@locker-room-tools/web-kit/ThemeProvider.astro';
+import Synapse from '../../../art/Synapse.astro';
+import Synod from '../../../art/Synod.astro';
+import Rdt from '../../../art/Rdt.astro';
+import { products } from '../../../products';
+import samples from '../../../releases.json';
+import '../../../styles/base.css';
+
+export function getStaticPaths() {
+  return products.flatMap(({ id, name }) => ['journal', 'timeline'].map(example => ({
+    params: { example, product: id }, props: { id, name },
+  })));
+}
+
+const { id, name } = Astro.props;
+const { example } = Astro.params;
+const items = samples[id];
+const artwork = { synapse: Synapse, synod: Synod, rdt: Rdt }[id];
+const changelog = `https://${id}.lockertools.org/changelog/`;
+const notesUrl = (tag: string) => changelog + 'release/' + tag + '/';
+---
+<html lang="en" style={`--accent:var(--${id})`}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <base target="_blank" />
+    <title>{name} {example} preview</title>
+    <ThemeProvider />
+  </head>
+  <body data-pagefind-ignore>
+    {example === 'journal'
+      ? <Journal releases={items} {changelog} {notesUrl} {artwork} />
+      : <Timeline {items} {notesUrl} latestTag={items[0].tag} />}
+    <script>
+      import '../../../sync-theme';
+    </script>
+  </body>
+</html>
+<style>
+  body { margin: 0; color: var(--ink); background: var(--base); font: 450 1rem/1.5 Inter, sans-serif; }
+  body :global(*) { box-sizing: border-box; }
+</style>

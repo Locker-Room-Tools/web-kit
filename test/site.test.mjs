@@ -21,3 +21,34 @@ test('theme initialization precedes the body and the toggle starts hidden', () =
   assert.ok(head.includes('lrt-theme'));
   assert.match(html, /<button[^>]*hidden[^>]*data-theme-button/);
 });
+
+const examples = readFileSync('test/fixture/dist/releases/index.html', 'utf8');
+
+test('Quick Install preserves base-prefixed links and the product slot', () => {
+  assert.match(examples, /<a [^>]*href="\/preview\/install\/"[^>]*aria-controls="quick-install"/);
+  assert.match(examples, /<dialog id="quick-install" aria-labelledby="install-title"/);
+  assert.ok(examples.includes('<code>example install</code>'));
+  assert.ok(examples.includes('href="/preview/start/"'));
+});
+
+test('Journal selects three stable entries, supports missing art and skips an empty feed', () => {
+  const sections = examples.match(/<section\b[\s\S]*?<\/section>/g);
+  assert.equal(sections.length, 1);
+  const [news] = sections;
+  assert.doesNotMatch(news, /illustrated/);
+  assert.match(news, /&lt;markup&gt;/);
+  const tags = [...news.matchAll(/href="\/preview\/changes\/([^/]+)\/"/g)].map(m => m[1]);
+  assert.deepEqual(tags, ['current', 'previous', 'earlier']);
+});
+
+test('Timeline preserves page boundaries and distinguishes latest from the first row', () => {
+  assert.match(examples, /No releases yet/);
+  assert.equal(examples.match(/aria-label="Changelog pages"/g)?.length, 1);
+  const list = examples.match(/<ol[^>]*>\s*<li[\s\S]*?<\/ol>/)[0];
+  assert.match(list, /candidate[\s\S]*Pre-release[\s\S]*historical[\s\S]*Archive[\s\S]*current[\s\S]*Latest[\s\S]*Breaking/);
+  assert.equal(list.match(/Latest/g)?.length, 1);
+  assert.match(examples, /Show stable only/);
+  assert.match(examples, /4–6 of 9 releases/);
+  assert.ok(examples.includes('rel="prev" href="/preview/changes/all/"'));
+  assert.ok(examples.includes('rel="next" href="/preview/changes/all/3/"'));
+});

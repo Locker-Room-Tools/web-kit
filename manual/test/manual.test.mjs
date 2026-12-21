@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = path => readFileSync(new URL(path, dist), 'utf8');
-const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'theme-button/', 'theme-provider/', 'starlight/'];
+const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'quick-install/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/'];
 const products = ['synapse', 'synod', 'rdt'];
 
 test('the sidebar reaches every article and Pagefind excludes previews', () => {
@@ -37,7 +37,8 @@ test('each preview uses one switcher with its own active product and two scenes'
 });
 
 test('internal links, fragments and local assets resolve', () => {
-  for (const page of [...pages, ...products.map(id => `preview/${id}/`)]) {
+  const examples = products.flatMap(id => ['','journal/','timeline/'].map(view => `preview/${view}${id}/`));
+  for (const page of [...pages, ...examples]) {
     const html = read(page + 'index.html');
     for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const url = new URL(ref, 'https://manual.invalid/' + page);
@@ -46,5 +47,23 @@ test('internal links, fragments and local assets resolve', () => {
       assert.ok(existsSync(new URL(path, dist)), page + ' → ' + ref);
       if (url.hash) assert.ok(read(path).includes(`id="${url.hash.slice(1)}"`), page + ' → ' + ref);
     }
+  }
+});
+
+test('the installation and release examples use the right product URLs', () => {
+  for (const id of products) {
+    const host = 'https://' + id + '.lockertools.org/';
+    const header = read('preview/' + id + '/index.html');
+    assert.ok(header.includes('href="' + host + 'docs/' + (id === 'rdt' ? 'install' : 'installation') + '/"'));
+    assert.match(header, /<dialog id="quick-install"/);
+    const links = view => {
+      const path = 'preview/' + view + '/' + id + '/';
+      assert.ok(read(view + '/index.html').includes('data-src="/' + path + '"'));
+      return [...read(path + 'index.html').matchAll(/href="([^"]+\/changelog\/release\/[^"]+)"/g)].map(m => m[1]);
+    };
+    const journal = links('journal');
+    assert.equal(journal.length, 3);
+    assert.ok(journal.every(href => href.startsWith(host)));
+    assert.deepEqual(links('timeline'), journal);
   }
 });

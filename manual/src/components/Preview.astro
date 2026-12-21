@@ -1,13 +1,16 @@
 ---
 import { products } from '../products';
-const base = import.meta.env.BASE_URL;
+interface Props { example?: 'journal' | 'timeline' }
+const { example } = Astro.props;
+const path = import.meta.env.BASE_URL + 'preview/' + (example ? example + '/' : '');
+const label = example ?? 'header';
 ---
 <div class="preview not-content" data-pagefind-ignore>
   <div class="toolbar">
     <div role="group" aria-label="Product">
       {products.map(({id, name}, i) => (
-        <button data-src={base + 'preview/' + id + '/'} aria-label={name} aria-pressed={i === 0}>
-          <img src={base + 'products/' + id + '-app.svg'} alt="" width="19" height="19" />
+        <button data-src={path + id + '/'} aria-label={name} aria-pressed={i === 0}>
+          <img src={import.meta.env.BASE_URL + 'products/' + id + '-app.svg'} alt="" width="19" height="19" />
           <span>{name}</span>
         </button>
       ))}
@@ -22,19 +25,31 @@ const base = import.meta.env.BASE_URL;
     </div>
   </div>
   <div class="canvas">
-    <iframe title="Synapse header preview" src={base + 'preview/synapse/'}></iframe>
+    <iframe data-example={label} title={'Synapse ' + label + ' preview'} src={path + 'synapse/'}></iframe>
   </div>
 </div>
 
 <script>
   const preview = document.querySelector('.preview')!;
   const frame = preview.querySelector('iframe')!;
+  if (frame.dataset.example !== 'header') {
+    const observer = new ResizeObserver(([entry]) => {
+      frame.style.height = Math.ceil(entry.contentRect.height) + 2 + 'px';
+    });
+    function fitContent() {
+      observer.disconnect();
+      const body = frame.contentDocument?.body;
+      if (body) observer.observe(body);
+    }
+    frame.addEventListener('load', fitContent);
+    fitContent();
+  }
   for (const button of preview.querySelectorAll('button')) {
     button.addEventListener('click', () => {
       if (button.ariaPressed === 'true') return;
       for (const peer of button.parentElement!.querySelectorAll('button')) peer.ariaPressed = String(peer === button);
       if (button.dataset.src) {
-        frame.title = button.ariaLabel + ' header preview';
+        frame.title = button.ariaLabel + ' ' + frame.dataset.example + ' preview';
         frame.src = button.dataset.src;
       } else {
         frame.classList.toggle('mobile', button.dataset.size === 'mobile');

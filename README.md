@@ -4,6 +4,14 @@ Shared Astro components and theme styles for the Synod, Synapse and RDT Go websi
 
 Each site owns its content, artwork, accent colors and deployment. Client application libraries have a separate lifecycle.
 
+## Installation and release components
+
+- [Quick Install](manual/src/content/docs/quick-install.mdx) wraps a site's own setup controls in a dialog with a plain installation link.
+- [Journal](manual/src/content/docs/journal.mdx) shows up to three published stable releases and optional artwork on the overview.
+- [Timeline](manual/src/content/docs/timeline.mdx) renders a page of release entries, filters and pagination. The release detail page can reuse `ReleaseMeta.astro`.
+
+Pass data and URLs from the site's existing release pipeline. The components never load GitHub data or parse changelogs. The Manual uses fixed examples so a product release requires no Web Kit update.
+
 ## Branches and releases
 
 Start feature branches from `dev`. Use Conventional Commits and open pull requests back to `dev` for components, the Manual and tests. The checks run on pull requests.

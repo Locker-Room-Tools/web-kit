@@ -1,0 +1,42 @@
+---
+title: Quick Install
+description: Wrap a product's installation controls in a dialog with a working fallback link.
+---
+import Preview from '../../components/Preview.astro';
+
+Use **Install** for the shortest path from a product overview to its first command. Keep prerequisites, configuration and verification in the guide.
+
+<Preview />
+
+## Usage
+
+`QuickInstall` owns the trigger, dialog and footer. Pass the site's installation controls in the default slot. The example above shows one fixed command per product. The full site supplies its own choices and copy behavior.
+
+```astro
+---
+import QuickInstall from '@locker-room-tools/web-kit/QuickInstall.astro';
+import Setup from '../Setup.astro';
+
+const base = import.meta.env.BASE_URL;
+const docs = base + 'docs/';
+---
+<QuickInstall product="Synod" icon={base + 'synod.svg'}
+  installation={docs + 'installation/'} guide={docs}>
+  <Setup promo />
+</QuickInstall>
+```
+
+## Props
+
+| Required string | Purpose |
+| --- | --- |
+| `product` | Product name in the dialog title |
+| `icon` | Path to the site's own symbol |
+| `installation` | Destination for the trigger and the installation link |
+| `guide` | Starting URL for the full guide |
+
+Use `docs/install/` for RDT Go and `docs/installation/` for Synod and Synapse. Keep the installation controls and their scripts in the consuming site. A selector can update `#quick-install .guide` to carry a reader's choices into the guide.
+
+## Behavior and accessibility
+
+Render one instance per page. With scripting available, the trigger opens a native dialog. Its close button receives focus. Escape, the close button and a click outside dismiss it. The original link still works without JavaScript and on modified clicks.

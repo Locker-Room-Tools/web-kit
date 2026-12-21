@@ -1,0 +1,32 @@
+---
+import { products } from '../products';
+const tokens = ['base', 'surface', 'ink', 'sub', 'rule', ...products.map(({ id }) => id)];
+---
+<ul class="not-content" data-palette>
+  {tokens.map(token => (
+    <li>
+      <span style={`background: var(--${token})`}></span>
+      <code>--{token}</code>
+      <span class="hex"></span>
+    </li>
+  ))}
+</ul>
+<script>
+  const samples = document.querySelectorAll('[data-palette] li');
+  function update() {
+    for (const sample of samples) {
+      const color = getComputedStyle(sample.querySelector('span')!).backgroundColor;
+      const channels = color.match(/\d+/g)!;
+      sample.querySelector('.hex')!.textContent = '#' + channels.slice(0, 3)
+        .map(n => Number(n).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+  }
+  update();
+  new MutationObserver(update).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+</script>
+<style>
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .9rem 1.75rem; padding: 0; margin: 1.6rem 0; }
+  li { display: flex; align-items: center; gap: .75rem; font-size: .88rem; }
+  span:first-child { width: 2.6rem; height: 2.6rem; border: 1px solid var(--rule); border-radius: .55rem; }
+  .hex { margin-left: auto; color: var(--sub); font: .8rem var(--sl-font-mono); }
+</style>

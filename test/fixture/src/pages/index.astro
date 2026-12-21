@@ -1,0 +1,20 @@
+---
+import ProductSwitcher from '@locker-room-tools/web-kit/ProductSwitcher.astro';
+import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
+import ThemeProvider from '@locker-room-tools/web-kit/ThemeProvider.astro';
+import '@locker-room-tools/web-kit/theme.css';
+---
+<html lang="en">
+  <head>
+    <title>Web Kit fixture</title>
+    <ThemeProvider />
+  </head>
+  <body>
+    <ProductSwitcher current="synapse" />
+    <ThemeButton />
+  </body>
+</html>
+<style is:global>
+  :root { --accent: #80caff; }
+  :root[data-theme="light"] { --accent: #074aca; }
+</style>

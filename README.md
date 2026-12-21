@@ -3,3 +3,73 @@
 Shared Astro components and theme styles for the Synod, Synapse and RDT Go websites.
 
 Each site owns its content, artwork, accent colors and deployment. Client application libraries have a separate lifecycle.
+
+## Branches and releases
+
+Start feature branches from `dev`. Use Conventional Commits and open pull requests back to `dev` for components, the Manual and tests. The checks run on pull requests.
+
+For a release, cut `release/vX.Y.Z` from `dev` and open a pull request into `main`. Merge the release back into `dev` to keep any fixes. Start urgent fixes from `main` on a `hotfix/` branch and bring them back to `dev` after merging. Tags and publication are separate, explicit steps. Merging a pull request does not publish the package or deploy the Manual.
+
+## Manual
+
+The private Astro and Starlight documentation lives in [manual](manual/). Run `npm ci` and `npm run dev` from the repository root to edit it. For the compiled site with Pagefind search, run `npm run build` followed by `npm run preview`. Open the local URL printed by Astro.
+
+The overview uses the exported components in three product previews. The theme button changes both the example and the surrounding documentation. Each preview opens destination links in a new tab.
+
+Run `npm run check:manual` and `npm run test:manual` to check types, build the docs and verify the resulting routes, search index and examples. CI runs these checks without deploying the site. [Manual artwork and font notices](manual/ASSETS.md) stay outside the package.
+
+## Local development
+
+Use Node.js 24 and npm. The package is private. CI checks the components and builds a fixture at `/preview/` without publishing anything.
+
+```sh
+npm ci
+npm run check
+npm test
+npm pack
+```
+
+Install the resulting archive in a disposable copy of a product's `site/` directory. Run `npm install /path/to/locker-room-tools-web-kit-0.0.0.tgz` there. Keep local archive paths out of public pull requests.
+
+## Integration
+
+Import the controls in the product layout and header. Place the theme provider in the head so it can apply the saved theme before the page renders.
+
+```astro
+---
+import ProductSwitcher from '@locker-room-tools/web-kit/ProductSwitcher.astro';
+import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
+import ThemeProvider from '@locker-room-tools/web-kit/ThemeProvider.astro';
+---
+<html lang="en">
+  <head><ThemeProvider /></head>
+  <body>
+    <ProductSwitcher current="synod" />
+    <ThemeButton />
+  </body>
+</html>
+```
+
+Import the site stylesheet in the layout and keep it in Starlight's `customCss`. Start that stylesheet with the shared theme, then add local font faces and the two product accents. For example, Synod uses these colors.
+
+```css
+@import '@locker-room-tools/web-kit/theme.css';
+
+:root { --accent: #ff85b4; }
+:root[data-theme='light'] { --accent: #ad0044; }
+```
+
+Use these Starlight component overrides. A custom docs header can import the same theme button directly.
+
+```js
+components: {
+  ThemeProvider: '@locker-room-tools/web-kit/ThemeProvider.astro',
+  ThemeSelect: '@locker-room-tools/web-kit/ThemeButton.astro',
+}
+```
+
+Render the switcher once per page. Its current product resolves to the local Astro base. Keep the four icons in the consuming site's `public/products/` directory as `synod-app.svg`, `synapse-app.svg`, `sifilis-app.svg` and `rdt-app.svg`. The package contains no brand artwork or fonts.
+
+Run `npm run check` and `npm test` in the site. Check the switcher on the overview, docs and changelog, then toggle the theme and reload.
+
+The shared controls and styles originate from [Synod](https://github.com/Locker-Room-Tools/synod/tree/f50f9c0/site/src). See [NOTICE](NOTICE) for the original MIT terms.

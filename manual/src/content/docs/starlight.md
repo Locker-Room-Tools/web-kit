@@ -1,0 +1,33 @@
+---
+title: Starlight
+description: Connect the shared theme and switcher to documentation without changing content or search.
+---
+Keep the product's sidebar, search ranking and page content in its own Astro project. Configure the shared theme at the Starlight boundary.
+
+## Theme overrides
+
+Merge these entries into the site's existing Starlight configuration. The first stylesheet imports [the shared CSS](../colors/#usage).
+
+```js
+starlight({
+  title: 'Synod',
+  customCss: ['./src/theme.css', './src/docs.css'],
+  components: {
+    ThemeProvider: '@locker-room-tools/web-kit/ThemeProvider.astro',
+    ThemeSelect: '@locker-room-tools/web-kit/ThemeButton.astro',
+  },
+})
+```
+
+Starlight supplies the mobile menu. Keep the `ThemeSelect` override even when a custom header renders its own button.
+
+## Custom header
+
+Place the [product switcher](../product-switcher/) beside the current product name. Render the [theme button](../theme-button/) alongside Starlight's search control. Use one switcher per page.
+
+## Check the integration
+
+- Navigate from the overview to the docs and changelog in both themes.
+- Confirm the current product links to the local site root.
+- Search for a heading and follow the result to its section.
+- Check keyboard navigation and the mobile menu at a narrow width.

@@ -1,0 +1,34 @@
+---
+title: Colors
+description: Inspect the shared surfaces and the product-specific accents in each theme.
+---
+import Palette from '../../components/Palette.astro';
+
+Use the header theme button to compare both palettes. The samples read the current styles directly from the page.
+
+<Palette />
+
+## Shared roles
+
+Use `--base` for the canvas and `--surface` for raised or interactive areas. Set primary copy in `--ink` and supporting text in `--sub`. Use `--rule` for subtle separators.
+
+## Product accents
+
+Each site defines `--accent` locally. The product names above are comparison swatches in this Manual. The shared stylesheet consumes a single accent at a time.
+
+| Product | Light | Dark |
+| --- | --- | --- |
+| Synapse | `#074aca` | `#80caff` |
+| Synod | `#ad0044` | `#ff85b4` |
+| RDT Go | `#6824c4` | `#d2a4ff` |
+
+## Usage
+
+```css
+@import '@locker-room-tools/web-kit/theme.css';
+
+:root { --accent: #80caff; }
+:root[data-theme='light'] { --accent: #074aca; }
+```
+
+The stylesheet maps the accent to Starlight links and focus indicators. Pair color with a second cue for selection, such as the active product's checkmark.

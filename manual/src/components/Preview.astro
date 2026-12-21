@@ -1,6 +1,6 @@
 ---
 import { products } from '../products';
-interface Props { example?: 'journal' | 'timeline' }
+interface Props { example?: 'journal' | 'timeline' | 'navigation' }
 const { example } = Astro.props;
 const path = import.meta.env.BASE_URL + 'preview/' + (example ? example + '/' : '');
 const label = example ?? 'header';
@@ -32,7 +32,7 @@ const label = example ?? 'header';
 <script>
   const preview = document.querySelector('.preview')!;
   const frame = preview.querySelector('iframe')!;
-  if (frame.dataset.example !== 'header') {
+  if (frame.dataset.example === 'journal' || frame.dataset.example === 'timeline') {
     const observer = new ResizeObserver(([entry]) => {
       frame.style.height = Math.ceil(entry.contentRect.height) + 2 + 'px';
     });

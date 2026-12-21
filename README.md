@@ -4,6 +4,11 @@ Shared Astro components and theme styles for the Synod, Synapse and RDT Go websi
 
 Each site owns its content, artwork, accent colors and deployment. Client application libraries have a separate lifecycle.
 
+## Layouts and navigation
+
+- [Product layout](manual/src/content/docs/product-layout.mdx) supplies the page head, navigation, theme and footer. Brand combines the site’s artwork with the product switcher.
+- [Docs navigation](manual/src/content/docs/docs-navigation.mdx) connects the shared header and mobile footer to Starlight. Each site supplies its own search shortcuts and social links.
+
 ## Installation and release components
 
 - [Quick Install](manual/src/content/docs/quick-install.mdx) wraps a site's own setup controls in a dialog with a plain installation link.

@@ -52,3 +52,26 @@ test('Timeline preserves page boundaries and distinguishes latest from the first
   assert.ok(examples.includes('rel="prev" href="/preview/changes/all/"'));
   assert.ok(examples.includes('rel="next" href="/preview/changes/all/3/"'));
 });
+
+const layout = readFileSync('test/fixture/dist/layout/index.html', 'utf8');
+
+test('product pages preserve social metadata, landmarks and the deployment prefix', () => {
+  const head = layout.split('</head>')[0];
+  assert.ok(head.includes('property="og:type" content="article"'));
+  assert.ok(head.includes('property="og:image" content="https://example.org/cover.png"'));
+  assert.ok(head.includes('href="/preview/synod.svg"'));
+  assert.ok(layout.includes('href="/preview/changelog/" aria-current="page"'));
+  assert.ok(layout.includes('href="https://github.com/Locker-Room-Tools/synod/releases"'));
+  assert.match(layout, /<main[^>]*>\s*<h1>Changes/);
+  assert.equal(layout.match(/id="products"/g)?.length, 1);
+});
+
+test('docs slots, shortcuts and mobile links survive a non-root base', () => {
+  const main = layout.split('</main>')[0].split('<main')[1];
+  assert.match(main, /Synod docs[\s\S]*Search docs[\s\S]*GitHub/);
+  assert.ok(main.includes('href="/preview/docs/"'));
+  assert.ok(!main.includes('aria-current'));
+  const matches = main.match(/data-matches="([^"]+)"/)[1];
+  assert.deepEqual(JSON.parse(matches.replaceAll('&quot;', '"')), [['quick start', 'docs/']]);
+  assert.match(main, /aria-label="Product"[\s\S]*href="\/preview\/"[\s\S]*href="\/preview\/changelog\/"[\s\S]*Product links/);
+});

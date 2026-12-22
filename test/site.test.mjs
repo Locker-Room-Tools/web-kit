@@ -27,6 +27,8 @@ const examples = readFileSync('test/fixture/dist/releases/index.html', 'utf8');
 test('Quick Install preserves base-prefixed links and the product slot', () => {
   assert.match(examples, /<a [^>]*href="\/preview\/install\/"[^>]*aria-controls="quick-install"/);
   assert.match(examples, /<dialog id="quick-install" aria-labelledby="install-title"/);
+  assert.match(examples, /All install methods →/);
+  assert.match(examples, /Continue setup →/);
   assert.ok(examples.includes('<code>example install</code>'));
   assert.ok(examples.includes('href="/preview/start/"'));
 });

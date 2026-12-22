@@ -2,6 +2,8 @@
 import Brand from '@locker-room-tools/web-kit/Brand.astro';
 import ProductLayout from '@locker-room-tools/web-kit/ProductLayout.astro';
 import Lrt from '../../lrt.svg';
+import WorldsHero from '@locker-room-tools/web-kit/WorldsHero.astro';
+import Setup from '@locker-room-tools/web-kit/Setup.astro';
 import QuickInstall from '@locker-room-tools/web-kit/QuickInstall.astro';
 import Synapse from '../../synapse.svg';
 import Synod from '../../synod.svg';
@@ -21,60 +23,41 @@ const docs = home + 'docs/';
 const repo = 'https://github.com/Locker-Room-Tools/' + (id === 'rdt' ? 'RDT-GO' : id);
 const icon = base + 'products/' + id + '-app.svg';
 const examples = {
-  synapse: 'uv tool install locker-room-tools-synapse-mcp',
-  synod: 'codex plugin marketplace add Locker-Room-Tools/synod --ref main\ncodex plugin add synod@synod-local',
-  rdt: 'curl -fsSLo install.sh https://raw.githubusercontent.com/Locker-Room-Tools/RDT-GO/main/scripts/install.sh && sh install.sh',
+  synapse: [
+    { id: 'fresh', name: 'Install CLI', file: 'Terminal', code: 'uv tool install locker-room-tools-synapse-mcp', hint: 'Requires uv and Python 3.12 or later.' },
+    { id: 'upgrade', name: 'Upgrade CLI', file: 'Terminal', code: 'uv tool upgrade locker-room-tools-synapse-mcp\nsynapse grammars install', hint: 'For existing uv installations.' },
+  ],
+  synod: [
+    { id: 'codex', name: 'Codex', file: 'Terminal', code: 'codex plugin marketplace add Locker-Room-Tools/synod --ref main\ncodex plugin add synod@synod-local', hint: 'Create a role catalog before starting Codex.' },
+    { id: 'claude-code', name: 'Claude Code', file: 'Terminal', code: "claude plugin marketplace add 'Locker-Room-Tools/synod#main'\nclaude plugin install synod@synod-local", hint: 'Create a role catalog before starting Claude Code.' },
+  ],
+  rdt: [
+    { id: 'unix', name: 'macOS / Linux', file: 'Terminal', code: 'curl -fsSLo install.sh https://raw.githubusercontent.com/Locker-Room-Tools/RDT-GO/main/scripts/install.sh && sh install.sh --mcp', hint: 'Review the installer before running it.' },
+    { id: 'windows', name: 'Windows', file: 'PowerShell', code: "& ([scriptblock]::Create((irm -UseBasicParsing 'https://raw.githubusercontent.com/Locker-Room-Tools/RDT-GO/main/scripts/install.ps1'))) -Mcp", hint: 'Review the installer before running it.' },
+  ],
 };
+const background = { synapse: '#e9f4ff, #0b152d', synod: '#fff0f2, #210f21', rdt: '#f3efff, #191332' };
+const world = base + 'worlds/' + scene;
 ---
 <ProductLayout {name} {home} {icon} {repo} title={name + ' header preview'} description={text} overview>
   <Fragment slot="head">
     <meta name="robots" content="noindex, nofollow" />
     <base target="_blank" />
-    <style is:inline set:html={`:root { --accent: var(--${id}); }`} />
+    <style is:inline set:html={`:root { --accent: var(--${id}); --world-background: light-dark(${background[id]}); }`} />
   </Fragment>
   <Brand slot="brand" current={id} {name} {icon} {home}>
     <Lrt width="57" height="21" aria-hidden="true" />
   </Brand>
-  <div class="hero" data-pagefind-ignore>
-    <section>
-      <h1><Wordmark /></h1>
-      <p>{text}</p>
-      <div class="actions">
-        <a href={docs} rel="noopener">Quick start →</a>
-        <QuickInstall product={name} {icon}
-          installation={docs + (id === 'rdt' ? 'install/' : 'installation/')} guide={docs}>
-          <pre><code>{examples[id]}</code></pre>
-        </QuickInstall>
-      </div>
-    </section>
-    <div class="world">
-      {['light', 'dark'].map(theme => (
-        <img class={theme} src={base + 'worlds/' + scene + '-' + theme + '.png'} alt="" />
-      ))}
-    </div>
-  </div>
+  <WorldsHero {name} pitch={text} guide={docs} light={world + '-light.png'} dark={world + '-dark.png'} alt="">
+    <Wordmark slot="wordmark" />
+    <QuickInstall product={name} {icon}
+      installation={docs + (id === 'rdt' ? 'install/' : 'installation/')} guide={docs}>
+      <Setup group="install" label="Installation method" options={examples[id]} promo />
+    </QuickInstall>
+  </WorldsHero>
   <script>
     import '../../sync-theme';
+    import { bindSetup } from '@locker-room-tools/web-kit/setup';
+    for (const root of document.querySelectorAll<HTMLElement>('[data-setup]')) bindSetup(root);
   </script>
 </ProductLayout>
-<style>
-  .hero { display: grid; grid-template-columns: 48% 52%; min-height: 18rem; }
-  section { align-self: center; padding: 5vw; }
-  h1 { margin: 0; width: 90%; }
-  h1 :global(svg) { display: block; width: 100%; height: auto; }
-  p { color: var(--sub); margin: 1.15rem 0; letter-spacing: -.025em; font-size: clamp(.92rem, 2.6vw, 1.1rem); }
-  a { color: var(--accent); text-decoration: none; font-weight: 620; font-size: .88rem; }
-  a:hover { text-decoration: underline; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-  pre { background: var(--surface); padding: 1rem; border-radius: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .world { position: relative; aspect-ratio: 11 / 8; width: 100%; align-self: center; clip-path: polygon(9% 0,100% 0,100% 100%,0 100%,0 72%,4% 72%,4% 34%,9% 34%); }
-  .world img { position: absolute; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-  :global([data-theme=dark]) .light, :global([data-theme=light]) .dark { display: none; }
-  @media (max-width: 32rem) {
-    .hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    section { padding: 1.2rem; }
-    h1 { max-width: 10.5rem; }
-    p { margin: .55rem 0; }
-    .world { clip-path: polygon(0 5%,22% 5%,22% 2%,61% 2%,61% 4%,79% 4%,79% 0,100% 0,100% 100%,0 100%); }
-  }
-</style>

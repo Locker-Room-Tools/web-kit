@@ -1,0 +1,14 @@
+---
+import Setup from '@locker-room-tools/web-kit/Setup.astro';
+import WorldsHero from '@locker-room-tools/web-kit/WorldsHero.astro';
+const base = import.meta.env.BASE_URL;
+const options = [
+  { id: 'one', name: 'First', file: 'Terminal', code: 'echo <sample>', hint: 'One', check: 'Verify output' },
+  { id: 'two', name: 'Second', file: 'Shell', code: 'echo ok', hint: 'Two' },
+];
+---
+<WorldsHero name="Demo" pitch="Example" guide={base + 'docs/'}
+  light={base + 'day.png'} dark={base + 'night.png'} alt="Scene">
+  <Setup group="install" label="Method" {options} promo />
+</WorldsHero>
+<Setup group="guide" label="Platform" {options}><label>Package<select></select></label></Setup>

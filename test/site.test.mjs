@@ -77,3 +77,25 @@ test('docs slots, shortcuts and mobile links survive a non-root base', () => {
   assert.deepEqual(JSON.parse(matches.replaceAll('&quot;', '"')), [['quick start', 'docs/']]);
   assert.match(main, /aria-label="Product"[\s\S]*href="\/preview\/"[\s\S]*href="\/preview\/changelog\/"[\s\S]*Product links/);
 });
+
+const setup = readFileSync('test/fixture/dist/setup/index.html', 'utf8');
+
+test('WorldsHero uses the product name without a wordmark and keeps local paths', () => {
+  assert.match(setup, /<h1 [^>]*aria-label="Demo"[^>]*>Demo<\/h1>/);
+  for (const path of ['day.png', 'night.png', 'docs/']) assert.ok(setup.includes('/preview/' + path));
+});
+
+test('Setup renders both commands before binding and reserves checks for the guide', () => {
+  const [promo, guide] = setup.split('data-setup="guide"');
+  assert.ok(!promo.includes('Verify output'));
+  assert.ok(guide.includes('Verify output'));
+  assert.ok(guide.includes('Package'));
+  for (const [group, html] of [['install', promo], ['guide', guide]]) {
+    assert.match(html, /role="group"[^>]*hidden/);
+    assert.ok(html.includes('echo &lt;sample&gt;'));
+    for (const id of ['one', 'two']) {
+      assert.ok(html.includes(`aria-controls="${group}-${id}"`));
+      assert.match(html, new RegExp(`id="${group}-${id}"[^>]*data-option="${id}"`));
+    }
+  }
+});

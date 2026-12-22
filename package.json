@@ -8,6 +8,9 @@
     "NOTICE"
   ],
   "exports": {
+    "./WorldsHero.astro": "./src/WorldsHero.astro",
+    "./Setup.astro": "./src/Setup.astro",
+    "./setup": "./src/setup.ts",
     "./QuickInstall.astro": "./src/QuickInstall.astro",
     "./Journal.astro": "./src/Journal.astro",
     "./Timeline.astro": "./src/Timeline.astro",

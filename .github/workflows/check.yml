@@ -24,4 +24,3 @@ jobs:
       - run: npm test
       - run: npm run check:manual
       - run: npm run test:manual
-      - run: npm pack --dry-run

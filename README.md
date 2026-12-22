@@ -25,9 +25,11 @@ Start feature branches from `dev`. Use Conventional Commits and open pull reques
 
 For a release, cut `release/vX.Y.Z` from `dev` and open a pull request into `main`. Merge the release back into `dev` to keep any fixes. Start urgent fixes from `main` on a `hotfix/` branch and bring them back to `dev` after merging. Tags and publication are separate, explicit steps. Merging a pull request does not publish the package or deploy the Manual.
 
+See the [first release checklist](RELEASING.md) for registry access, packaging and site migration.
+
 ## Manual
 
-The private Astro and Starlight documentation lives in [manual](manual/). Run `npm ci` and `npm run dev` from the repository root to edit it. For the compiled site with Pagefind search, run `npm run build` followed by `npm run preview`. Open the local URL printed by Astro.
+The Astro and Starlight documentation lives in [manual](manual/). Run `npm ci` and `npm run dev` from the repository root to edit it. For the compiled site with Pagefind search, run `npm run build` followed by `npm run preview`. Open the local URL printed by Astro.
 
 The overview uses the exported components in three product previews. The theme button changes both the example and the surrounding documentation. Each preview opens destination links in a new tab.
 
@@ -35,7 +37,7 @@ Run `npm run check:manual` and `npm run test:manual` to check types, build the d
 
 ## Local development
 
-Use Node.js 24 and npm. The package is private. CI checks the components and builds a fixture at `/preview/` without publishing anything.
+Use Node.js 24 and npm. CI checks the components and builds a fixture at `/preview/` without publishing anything.
 
 ```sh
 npm ci
@@ -44,7 +46,7 @@ npm test
 npm pack
 ```
 
-Install the resulting archive in a disposable copy of a product's `site/` directory. Run `npm install /path/to/locker-room-tools-web-kit-0.0.0.tgz` there. Keep local archive paths out of public pull requests.
+Install the resulting archive in a disposable copy of a product's `site/` directory. Run `npm install /path/to/locker-room-tools-web-kit-X.Y.Z.tgz` there. Keep local archive paths out of public pull requests.
 
 ## Integration
 
@@ -86,5 +88,9 @@ components: {
 Render the switcher once per page. Its current product resolves to the local Astro base. Keep the four icons in the consuming site's `public/products/` directory as `synod-app.svg`, `synapse-app.svg`, `sifilis-app.svg` and `rdt-app.svg`. The package contains no brand artwork or fonts.
 
 Run `npm run check` and `npm test` in the site. Check the switcher on the overview, docs and changelog, then toggle the theme and reload.
+
+## License
+
+The code is available under the [MIT License](LICENSE). The [Manual artwork and fonts](manual/ASSETS.md) have separate terms and are excluded from the npm archive.
 
 The shared controls and styles originate from [Synod](https://github.com/Locker-Room-Tools/synod/tree/f50f9c0/site/src). See [NOTICE](NOTICE) for the original MIT terms.

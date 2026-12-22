@@ -1,6 +1,7 @@
 name: Check Web Kit
 
 on:
+  workflow_call:
   pull_request:
   push:
     branches: [main]

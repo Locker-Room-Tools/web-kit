@@ -1,0 +1,71 @@
+name: Publish Web Kit
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag on the current main commit (vX.Y.Z)
+        required: true
+        type: string
+      publish:
+        description: Publish to npm after verification
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-kit-npm
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.repository == 'Locker-Room-Tools/web-kit' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/check.yml
+
+  verify:
+    needs: checks
+    runs-on: ubuntu-latest
+    outputs:
+      integrity: ${{ steps.pack.outputs.integrity }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Verify the release and rehearse publication
+        id: pack
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          bash .github/verify-release.sh
+          npm pack --ignore-scripts --json > "$RUNNER_TEMP/pack.json"
+          echo "integrity=$(jq -er '.[0].integrity' "$RUNNER_TEMP/pack.json")" >> "$GITHUB_OUTPUT"
+          npm publish ./locker-room-tools-web-kit-"${TAG#v}".tgz --ignore-scripts --access public --dry-run
+
+  publish:
+    needs: verify
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Publish the verified package via OIDC
+        env:
+          EXPECTED: ${{ needs.verify.outputs.integrity }}
+        run: |
+          npm pack --ignore-scripts --json > "$RUNNER_TEMP/pack.json"
+          test "$(jq -er '.[0].integrity' "$RUNNER_TEMP/pack.json")" = "$EXPECTED"
+          npm publish "./$(jq -er '.[0].filename' "$RUNNER_TEMP/pack.json")" --ignore-scripts --access public --provenance

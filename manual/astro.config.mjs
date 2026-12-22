@@ -18,6 +18,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Getting started', items: [{ slug: '', label: 'Overview' }, 'installation'] },
         { label: 'Foundations', items: ['colors', 'typography'] },
+        { label: 'Layouts', items: ['product-layout', 'docs-navigation'] },
         { label: 'Components', items: ['product-switcher', 'quick-install', 'journal', 'timeline', 'theme-button', 'theme-provider'] },
         { label: 'Integration', items: ['starlight'] },
       ],

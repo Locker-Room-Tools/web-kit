@@ -6,13 +6,15 @@ Keep the product's sidebar, search ranking and page content in its own Astro pro
 
 ## Theme overrides
 
-Merge these entries into the site's existing Starlight configuration. The first stylesheet imports [the shared CSS](../colors/#usage).
+Create the [header and footer adapters](../docs-navigation/) first. Merge these entries into the site's existing Starlight configuration. The first stylesheet imports [the shared CSS](../colors/#usage).
 
 ```js
 starlight({
   title: 'Synod',
   customCss: ['./src/theme.css', './src/docs.css'],
   components: {
+    Header: './src/DocsHeader.astro',
+    MobileMenuFooter: './src/DocsFooter.astro',
     ThemeProvider: '@locker-room-tools/web-kit/ThemeProvider.astro',
     ThemeSelect: '@locker-room-tools/web-kit/ThemeButton.astro',
   },

@@ -1,0 +1,107 @@
+---
+import ThemeButton from './ThemeButton.astro';
+
+interface Props {
+  matches?: [string, string][];
+  active?: boolean;
+  home?: string;
+}
+const { matches = [], active = true, home = import.meta.env.BASE_URL } = Astro.props;
+---
+<div class="docs-header">
+  <slot name="brand" />
+  <nav aria-label="Main" class="sl-hidden md:sl-flex">
+    <a href={home}>Overview</a>
+    <a href={home + 'docs/'} aria-current={active ? 'true' : undefined}>Docs</a>
+    <a href={home + 'changelog/'}>Changelog</a>
+  </nav>
+  <div class="actions print:hidden" data-matches={JSON.stringify(matches)}>
+    <slot name="search" />
+    <div class="sl-hidden md:sl-flex"><slot name="social" /></div>
+    <ThemeButton />
+  </div>
+</div>
+
+<script>
+  const search = document.querySelector('.docs-header site-search');
+  if (search) {
+    const matches = new Map<string, string>(JSON.parse(search.closest<HTMLElement>('[data-matches]')!.dataset.matches!));
+    const link = document.createElement('a');
+    link.className = 'direct-match';
+    link.hidden = true;
+
+    // Pagefind creates the form lazily and limits how many sections it shows per page.
+    search.addEventListener('input', ({ target }) => {
+      if (!(target instanceof HTMLInputElement)) return;
+      const query = target.value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const path = matches.get(query);
+      link.hidden = !path;
+      if (!path) return;
+      link.href = import.meta.env.BASE_URL + path;
+      link.textContent = 'Exact match · ' + query + ' →';
+      search.querySelector('.pagefind-ui__drawer')?.before(link);
+    });
+    search.addEventListener('click', ({ target }) => {
+      if (target instanceof Element && target.closest('.pagefind-ui__search-clear')) link.hidden = true;
+    });
+    search.addEventListener('keydown', (event) => {
+      if (event instanceof KeyboardEvent && event.key === 'Enter' && !event.isComposing &&
+          event.target instanceof HTMLInputElement && link.isConnected && !link.hidden) {
+        event.preventDefault();
+        link.click();
+      }
+    });
+  }
+</script>
+
+<style>
+  .docs-header, .actions { display: flex; align-items: center; height: 100%; }
+  .actions { margin-left: auto; gap: 1rem; }
+  nav { height: calc(var(--sl-nav-height) - 1px); gap: 1.4rem; margin-left: 2rem; }
+  a {
+    display: grid;
+    align-items: center;
+    font-size: .875rem;
+    font-weight: 550;
+    text-decoration: none;
+    color: var(--sub);
+  }
+  a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
+  a:hover { color: var(--accent); }
+  @media (max-width: 62rem) {
+    nav { gap: .875rem; margin-left: .75rem; }
+    .actions { gap: .5rem; }
+  }
+  @media (max-width: 24rem) {
+    .actions { gap: 0; }
+  }
+</style>
+
+<style is:global>
+  @media (min-width: 50rem) {
+    .docs-header button[data-open-modal] {
+      width: clamp(9rem, 16vw, 15rem);
+      background: var(--surface);
+      border-color: var(--rule);
+      height: 2.25rem;
+    }
+  }
+  @media (max-width: 25rem) {
+    :root { --sl-nav-gap: .3rem; --sl-nav-pad-x: .65rem; }
+    .docs-header .theme { width: 34px; }
+  }
+  @media (max-width: 22rem) {
+    .docs-header .brand svg[width="57"] { width: 31px; }
+    .docs-header .brand a { font-size: .82rem; gap: .25rem; }
+  }
+  #starlight__search .direct-match:not([hidden]) {
+    display: block;
+    padding: .8rem 1rem;
+    margin-top: .75rem;
+    border-radius: .5rem;
+    background: var(--sl-color-accent-low);
+    color: var(--accent);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+</style>

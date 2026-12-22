@@ -1,0 +1,21 @@
+---
+interface Props { home?: string }
+const { home = import.meta.env.BASE_URL } = Astro.props;
+---
+<nav aria-label="Product">
+  <a href={home}>Overview</a>
+  <a href={home + 'changelog/'}>Changelog</a>
+  <slot />
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: .9rem;
+  }
+  a { color: var(--ink); }
+</style>

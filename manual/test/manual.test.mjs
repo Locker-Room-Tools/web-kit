@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = path => readFileSync(new URL(path, dist), 'utf8');
-const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'quick-install/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/'];
+const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/'];
 const products = ['synapse', 'synod', 'rdt'];
 
 test('the sidebar reaches every article and Pagefind excludes previews', () => {
@@ -37,7 +37,7 @@ test('each preview uses one switcher with its own active product and two scenes'
 });
 
 test('internal links, fragments and local assets resolve', () => {
-  const examples = products.flatMap(id => ['','journal/','timeline/'].map(view => `preview/${view}${id}/`));
+  const examples = products.flatMap(id => ['','journal/','timeline/','navigation/'].map(view => `preview/${view}${id}/`));
   for (const page of [...pages, ...examples]) {
     const html = read(page + 'index.html');
     for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -65,5 +65,22 @@ test('the installation and release examples use the right product URLs', () => {
     assert.equal(journal.length, 3);
     assert.ok(journal.every(href => href.startsWith(host)));
     assert.deepEqual(links('timeline'), journal);
+  }
+});
+
+test('layout previews follow the selected product and link to its documentation', () => {
+  for (const id of products) {
+    const home = 'https://' + id + '.lockertools.org/';
+    const overview = read('preview/' + id + '/index.html');
+    const docs = read('preview/navigation/' + id + '/index.html');
+    assert.ok(overview.includes('property="og:type" content="website"'));
+    assert.ok(overview.includes('href="' + home + '" aria-current="page"'));
+    assert.ok(docs.includes('href="' + home + 'docs/" aria-current="true"'));
+    assert.ok(docs.includes('aria-label="Product"'));
+    for (const example of [overview, docs]) {
+      assert.ok(example.includes('href="' + home + '" aria-current="true"'));
+      assert.ok(example.includes('href="' + home + 'changelog/"'));
+      assert.ok(example.includes('data-theme-button'));
+    }
   }
 });

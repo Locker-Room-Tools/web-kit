@@ -5,7 +5,7 @@ const products = [
   ['sifilis', 'Sifilis', 'View in the LRT catalog', 'https://lockertools.org/products/'],
   ['rdt', 'RDT Go', 'Docker Compose presets', 'https://rdt.lockertools.org/'],
 ] as const;
-interface Props { current: (typeof products)[number][0] }
+interface Props { current: (typeof products)[number][0]; home?: string }
 ---
 <button popovertarget="products" aria-label="Switch product">
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -19,7 +19,7 @@ interface Props { current: (typeof products)[number][0] }
   {products.map(([id, name, description, href]) => {
     const active = id === Astro.props.current;
     return (
-      <a href={active ? import.meta.env.BASE_URL : href} aria-current={active ? 'true' : undefined}>
+      <a href={active ? (Astro.props.home ?? import.meta.env.BASE_URL) : href} aria-current={active ? 'true' : undefined}>
         <img src={import.meta.env.BASE_URL + 'products/' + id + '-app.svg'} width="28" height="28" alt="" />
         <span>{name}<small>{description}</small></span>
         <span aria-hidden="true">{active ? '✓' : '↗'}</span>

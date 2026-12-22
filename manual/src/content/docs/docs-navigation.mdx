@@ -1,0 +1,59 @@
+---
+title: Docs navigation
+description: Keep the product menu, search shortcuts and mobile links consistent across Starlight sites.
+---
+import Preview from '../../components/Preview.astro';
+
+DocsHeader holds the product menu, navigation and theme control. The example shows the mobile menu footer below a short guide so you can inspect both at once. Open the linked guide to try the product's own search.
+
+If the quick start includes a return link, give it the Starlight class `md:sl-hidden`. The desktop header already links to Overview.
+
+<Preview example="navigation" />
+
+## Header
+
+Save this adapter as `src/DocsHeader.astro`. Reuse the [local Brand component](../product-layout/#brand). Starlight provides the search control and social links.
+
+```astro
+---
+import Header from '@locker-room-tools/web-kit/DocsHeader.astro';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import Brand from './Brand.astro';
+import { matches } from './search';
+---
+<Header {matches} active={Astro.locals.starlightRoute.hasSidebar}>
+  <Brand slot="brand" />
+  <Search slot="search" />
+  <SocialIcons slot="social" />
+</Header>
+```
+
+Set `active` to false for pages outside the docs. It defaults to true. The optional `home` on both navigation components follows the same convention as [Product layout](../product-layout/).
+
+## Search shortcuts
+
+Keep shortcuts in the site's `src/search.ts`. Use lowercase queries with single spaces and trusted paths relative to the Astro base. Omit `matches` to keep ordinary Pagefind results.
+
+```ts
+export const matches: [string, string][] = [
+  ['quick start', 'docs/'],
+  ['synod_roles', 'docs/mcp/#call-synod_roles'],
+];
+```
+
+An exact match appears above the results. Enter follows it. Clearing or changing the query hides a stale match. Each product controls its Pagefind ranking and index.
+
+## Mobile footer
+
+Save this as `src/DocsFooter.astro`. The default slot follows Overview and Changelog.
+
+```astro
+---
+import Footer from '@locker-room-tools/web-kit/DocsFooter.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+---
+<Footer><SocialIcons /></Footer>
+```
+
+Register both adapters in [Starlight](../starlight/#theme-overrides). Check the product menu, a shortcut and the mobile navigation after changing a route.

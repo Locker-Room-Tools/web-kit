@@ -15,7 +15,11 @@
     "./ProductSwitcher.astro": "./src/ProductSwitcher.astro",
     "./ThemeButton.astro": "./src/ThemeButton.astro",
     "./ThemeProvider.astro": "./src/ThemeProvider.astro",
-    "./theme.css": "./src/theme.css"
+    "./theme.css": "./src/theme.css",
+    "./Brand.astro": "./src/Brand.astro",
+    "./ProductLayout.astro": "./src/ProductLayout.astro",
+    "./DocsHeader.astro": "./src/DocsHeader.astro",
+    "./DocsFooter.astro": "./src/DocsFooter.astro"
   },
   "scripts": {
     "dev": "astro dev --root manual",

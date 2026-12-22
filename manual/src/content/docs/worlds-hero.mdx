@@ -1,0 +1,32 @@
+---
+title: WorldsHero
+description: Pair the product pitch with a light and dark scene on the overview.
+---
+import Preview from '../../components/Preview.astro';
+
+Use one hero at the top of [Product layout](../product-layout/). Switch products and widths below. Change the Manual theme to compare the two scenes.
+
+<Preview />
+
+## Usage
+
+```astro
+---
+import WorldsHero from '@locker-room-tools/web-kit/WorldsHero.astro';
+import Wordmark from '../wordmark.svg';
+const base = import.meta.env.BASE_URL;
+---
+<WorldsHero name="Synod" pitch="Model preferences for coding agents."
+  guide={base + 'docs/'} light={base + 'signal-hill-light.png'}
+  dark={base + 'signal-hill-dark.png'} alt="Conductor at Signal Hill">
+  <Wordmark slot="wordmark" />
+</WorldsHero>
+```
+
+All six props are strings. The heading uses `name` as its accessible label and as visible text when the wordmark slot is empty. The default slot adds [Quick Install](../quick-install/) beside the Quick start link.
+
+## Artwork
+
+Supply two equally framed 704 × 512 images. Keep the mascot clear of the stepped left and top edges. Use an empty `alt` for decorative artwork. The [theme provider](../theme-provider/) selects the visible scene.
+
+Set `--world-background` on a parent with `light-dark()`. The default is `--surface`. Adjust `--word-width` for wide screens and `--mobile-word-width` and `--mobile-word-max` for the stacked layout at 48rem and below.

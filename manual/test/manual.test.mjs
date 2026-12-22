@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = path => readFileSync(new URL(path, dist), 'utf8');
-const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/'];
+const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'setup/', 'worlds-hero/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/'];
 const products = ['synapse', 'synod', 'rdt'];
 
 test('the sidebar reaches every article and Pagefind excludes previews', () => {
@@ -23,7 +23,7 @@ test('the sidebar reaches every article and Pagefind excludes previews', () => {
 test('each preview uses one switcher with its own active product and two scenes', () => {
   for (const product of products) {
     const path = `preview/${product}/`;
-    for (const article of ['index.html', 'product-switcher/index.html']) {
+    for (const article of ['index.html', 'product-switcher/index.html', 'setup/index.html', 'worlds-hero/index.html']) {
       assert.ok(read(article).includes(`data-src="/${path}"`), product);
     }
     const html = read(path + 'index.html');
@@ -56,6 +56,8 @@ test('the installation and release examples use the right product URLs', () => {
     const header = read('preview/' + id + '/index.html');
     assert.ok(header.includes('href="' + host + 'docs/' + (id === 'rdt' ? 'install' : 'installation') + '/"'));
     assert.match(header, /<dialog id="quick-install"/);
+    assert.match(header, /data-setup="install"/);
+    assert.equal(header.match(/data-option=/g)?.length, 2);
     const links = view => {
       const path = 'preview/' + view + '/' + id + '/';
       assert.ok(read(view + '/index.html').includes('data-src="/' + path + '"'));

@@ -1,0 +1,40 @@
+---
+title: Setup
+description: Share installation choices between Quick Install and the full guide.
+---
+import Preview from '../../components/Preview.astro';
+
+Open **Install**, switch methods and inspect **Continue setup**. The link carries the selection into the product guide. The preview shows two sample methods per product.
+
+<Preview />
+
+## Usage
+
+Keep commands and verification steps in the product repository. Use the same group and option IDs on both pages.
+
+```astro
+---
+import Setup from '@locker-room-tools/web-kit/Setup.astro';
+const options = [
+  { id: 'fresh', name: 'Install CLI', file: 'Terminal',
+    code: 'uv tool install locker-room-tools-synapse-mcp',
+    hint: 'Requires uv and Python 3.12 or later.',
+    check: 'Run synapse --version in a new terminal.' },
+];
+---
+<Setup group="install" label="Installation method" {options} />
+<script>
+  import { bindSetup } from '@locker-room-tools/web-kit/setup';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-setup]')) {
+    bindSetup(root);
+  }
+</script>
+```
+
+## Behavior
+
+- Use a unique `group` per page and at least one option. Use URL-safe IDs unique within the group. The visible controls share the accessible `label`.
+- Pass `promo` inside [Quick Install](../quick-install/) to omit the optional **Check** details. In the guide, render the full version.
+- Bind once after inserting any guide templates. The helper reads the group query parameter, such as `?install=fresh`. Missing or unknown values select the first method. Pass `{ initial, onSelect }` as the second argument to override the initial choice or react to each selection, including the first.
+- Put extra controls such as a package selector in the default slot. Keep command updates in the site. Copy reads the current code and selects it for manual copying if clipboard access fails.
+- Without JavaScript, the guide displays every command and hides inactive controls.

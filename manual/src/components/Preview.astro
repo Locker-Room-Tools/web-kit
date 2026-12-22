@@ -32,7 +32,7 @@ const label = example ?? 'header';
 <script>
   const preview = document.querySelector('.preview')!;
   const frame = preview.querySelector('iframe')!;
-  if (frame.dataset.example === 'journal' || frame.dataset.example === 'timeline') {
+  if (frame.dataset.example !== 'navigation') {
     const observer = new ResizeObserver(([entry]) => {
       frame.style.height = Math.ceil(entry.contentRect.height) + 2 + 'px';
     });

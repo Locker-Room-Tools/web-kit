@@ -12,7 +12,7 @@ Use **All install methods** for the installation reference and **Continue setup*
 
 ## Usage
 
-`QuickInstall` owns the trigger, dialog and footer. Pass the site's installation controls in the default slot. The example above shows one fixed command per product. The full site supplies its own choices and copy behavior.
+`QuickInstall` owns the trigger, dialog and footer. Pass the site's installation controls in the default slot. The preview uses [Setup](../setup/) with two choices per product.
 
 ```astro
 ---
@@ -37,7 +37,7 @@ const docs = base + 'docs/';
 | `installation` | Destination for the trigger and the installation link |
 | `guide` | Starting URL for the full guide |
 
-Use `docs/install/` for RDT Go and `docs/installation/` for Synod and Synapse. Keep the installation controls and their scripts in the consuming site. A selector can update `#quick-install .guide` to carry a reader's choices into the guide.
+Use `docs/install/` for RDT Go and `docs/installation/` for Synod and Synapse. The local Setup wrapper supplies the commands and calls `bindSetup` to carry the selected method into the guide.
 
 ## Behavior and accessibility
 

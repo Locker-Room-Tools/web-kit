@@ -1,8 +1,8 @@
 ---
 title: Local installation
-description: Install the private Astro package from a local archive and verify the site.
+description: Install the Astro package from a local archive and verify the site.
 ---
-Use Node.js 24 and npm. The Web Kit is private. The current workflow uses a local archive to test a site without any registry credentials.
+Use Node.js 24 and npm. Use a local archive to test a site without any registry credentials.
 
 ## Pack the kit
 
@@ -15,14 +15,14 @@ npm test
 npm pack
 ```
 
-The archive contains the exported components, CSS, package metadata, README and notice. The Manual and brand assets stay outside it.
+The archive contains the exported components, CSS, package metadata, README, MIT license and original notice. The Manual and brand assets stay outside it.
 
 ## Install in a local site
 
 In a disposable copy of a product's `site/` directory, replace the path with the archive printed by `npm pack`.
 
 ```sh
-npm install /path/to/locker-room-tools-web-kit-0.0.0.tgz
+npm install /path/to/locker-room-tools-web-kit-X.Y.Z.tgz
 ```
 
 Keep the resulting local file reference out of public branches. A clean checkout on another machine cannot resolve that path.

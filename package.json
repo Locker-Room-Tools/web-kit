@@ -1,7 +1,6 @@
 {
   "name": "@locker-room-tools/web-kit",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Shared Astro components and theme styles for Locker Room Tools websites and Starlight documentation.",
   "license": "MIT",
   "repository": {

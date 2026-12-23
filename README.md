@@ -58,6 +58,7 @@ Place `ThemeProvider` once in the document head so it applies the saved theme be
 | Guide installation | [QuickInstall](https://kit.lockertools.org/quick-install/) opens a dialog. [Setup](https://kit.lockertools.org/setup/) and `bindSetup` carry the selected method into the guide. |
 | Show releases | Feed the same release data to [Journal](https://kit.lockertools.org/journal/) for highlights and [Timeline](https://kit.lockertools.org/timeline/) for the full history. |
 | Integrate Starlight | Connect [DocsHeader and DocsFooter](https://kit.lockertools.org/docs-navigation/) through [Starlight overrides](https://kit.lockertools.org/starlight/). |
+| Index documentation | [llms.txt](https://kit.lockertools.org/llms/) generates a link index from Starlight pages at build time. |
 
 The theme and setup controls work independently. The full product layout links to Locker Room Tools, and [ProductSwitcher](https://kit.lockertools.org/product-switcher/) uses a fixed LRT catalog. Your site supplies the icons, artwork, commands and release data.
 

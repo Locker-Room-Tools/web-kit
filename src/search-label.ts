@@ -1,6 +1,9 @@
-// Starlight renders the platform-specific shortcut separately from the search label.
+// Starlight separates the label and shortcut keys visually with flex gaps.
+// Keep the words separate in the DOM and in the accessible name as well.
 const search = document.querySelector<HTMLButtonElement>('site-search [data-open-modal]');
-if (search?.ariaLabel) {
-  const keys = Array.from(search.querySelectorAll('kbd kbd'), key => key.textContent);
-  search.ariaLabel = [search.ariaLabel, ...keys].join(' ');
+const shortcut = search?.querySelector('kbd');
+if (search?.ariaLabel && shortcut) {
+  shortcut.before(' ');
+  shortcut.querySelector('kbd')?.after(' ');
+  search.ariaLabel += ' ' + shortcut.textContent.trim();
 }

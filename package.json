@@ -14,6 +14,7 @@
     "NOTICE"
   ],
   "exports": {
+    "./llms": "./src/llms.mjs",
     "./WorldsHero.astro": "./src/WorldsHero.astro",
     "./Setup.astro": "./src/Setup.astro",
     "./setup": "./src/setup.ts",

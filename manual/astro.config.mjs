@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { llms } from '@locker-room-tools/web-kit/llms';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 
@@ -7,6 +8,7 @@ export default defineConfig({
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   integrations: [
+    llms(),
     sitemap({ filter: page => !new URL(page).pathname.startsWith('/preview/') }),
     starlight({
       title: 'LRT Web Kit',
@@ -22,7 +24,7 @@ export default defineConfig({
         { label: 'Foundations', items: ['colors', 'typography'] },
         { label: 'Layouts', items: ['product-layout', 'worlds-hero', 'docs-navigation'] },
         { label: 'Components', items: ['product-switcher', 'quick-install', 'setup', 'journal', 'timeline', 'theme-button', 'theme-provider'] },
-        { label: 'Integration', items: ['starlight'] },
+        { label: 'Integration', items: ['starlight', 'llms'] },
       ],
     }),
   ],

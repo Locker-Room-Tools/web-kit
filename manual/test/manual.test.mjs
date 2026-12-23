@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = path => readFileSync(new URL(path, dist), 'utf8');
-const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'setup/', 'worlds-hero/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/'];
+const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'setup/', 'worlds-hero/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/', 'llms/'];
 const products = ['synapse', 'synod', 'rdt'];
 
 test('the sidebar reaches every article and Pagefind excludes previews', () => {
@@ -14,11 +14,21 @@ test('the sidebar reaches every article and Pagefind excludes previews', () => {
     const html = read(page + 'index.html');
     assert.match(html, /<h1 /);
     assert.ok(html.includes('data-theme-button'));
-    assert.doesNotMatch(html, /noindex/);
+    assert.doesNotMatch(html, /<meta [^>]*noindex/i);
     assert.ok(html.includes(`rel="canonical" href="https://kit.lockertools.org/${page}"`));
   }
   const index = JSON.parse(read('pagefind/pagefind-entry.json'));
   assert.equal(index.languages.en.page_count, pages.length);
+});
+
+test('llms.txt links to each Manual article exactly once with its description', () => {
+  const index = read('llms.txt');
+  assert.ok(index.startsWith('# kit.lockertools.org\n\n## Documentation\n\n'));
+  const links = [...index.matchAll(/^- \[(.+?)\]\((https:\/\/[^)]+)\): (.+)$/gm)];
+  assert.deepEqual(links.map(([, , href]) => href).sort(),
+    pages.map(page => 'https://kit.lockertools.org/' + page).sort());
+  assert.ok(index.includes('- [llms.txt](https://kit.lockertools.org/llms/): Generate a Markdown index'));
+  assert.doesNotMatch(index, /\/preview\/|\/404\/|```/);
 });
 
 test('each preview uses one switcher with its own active product and two scenes', () => {

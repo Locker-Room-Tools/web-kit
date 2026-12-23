@@ -92,6 +92,8 @@ test('Setup renders both commands before binding and reserves checks for the gui
   assert.ok(guide.includes('Package'));
   for (const [group, html] of [['install', promo], ['guide', guide]]) {
     assert.match(html, /role="group"[^>]*hidden/);
+    assert.equal(html.match(/<button[^>]*class="copy"[^>]*hidden/g)?.length, 2);
+    assert.equal(html.match(/<strong class="fallback"/g)?.length, 2);
     assert.ok(html.includes('echo &lt;sample&gt;'));
     for (const id of ['one', 'two']) {
       assert.ok(html.includes(`aria-controls="${group}-${id}"`));

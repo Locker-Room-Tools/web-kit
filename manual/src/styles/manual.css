@@ -1,6 +1,7 @@
 @import './base.css';
 
 :root {
+  --accent: var(--synapse);
   --sl-nav-height: 4rem;
   --sl-sidebar-width: clamp(14rem, 20vw, 18rem);
   --sl-content-width: 46rem;

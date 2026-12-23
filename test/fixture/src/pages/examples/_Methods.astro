@@ -1,0 +1,19 @@
+---
+import Setup from '@locker-room-tools/web-kit/Setup.astro';
+
+interface Props { promo?: boolean }
+const options = [
+  { id: 'npm', name: 'npm', file: 'Terminal', code: 'npm create astro@latest',
+    hint: 'Follow the prompts to create a site.', check: 'Run npm run dev in the new directory.' },
+  { id: 'pnpm', name: 'pnpm', file: 'Terminal', code: 'pnpm create astro@latest',
+    hint: 'Choose a starter and install dependencies.', check: 'Run pnpm dev in the new directory.' },
+];
+---
+<Setup group="install" label="Package manager" {options} promo={Astro.props.promo} />
+
+<script>
+  import { bindSetup } from '@locker-room-tools/web-kit/setup';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-setup="install"]')) {
+    bindSetup(root);
+  }
+</script>

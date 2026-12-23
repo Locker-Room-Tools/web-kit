@@ -2,7 +2,7 @@
 
 Astro components for product pages, installation guides and changelogs. Use the same theme across a landing page and Starlight documentation, or import just the components you need.
 
-[npm](https://www.npmjs.com/package/@locker-room-tools/web-kit) · [Component manual](https://kit.lockertools.org/) · [Issues](https://github.com/Locker-Room-Tools/web-kit/issues)
+[npm](https://www.npmjs.com/package/@locker-room-tools/web-kit) · [Component manual](https://kit.lockertools.org/) · [Examples](https://kit.lockertools.org/examples/) · [API reference](https://kit.lockertools.org/api-reference/) · [Issues](https://github.com/Locker-Room-Tools/web-kit/issues)
 
 ## [Install](https://kit.lockertools.org/installation/)
 
@@ -13,6 +13,8 @@ npm install @locker-room-tools/web-kit
 ```
 
 Starlight is optional. Import each component from its own `.astro` path.
+
+Upgrading from 0.1.1? See the [migration guide](https://kit.lockertools.org/migration/) and [changelog](https://github.com/Locker-Room-Tools/web-kit/blob/main/CHANGELOG.md).
 
 ## Try the theme switcher
 
@@ -58,8 +60,9 @@ Place `ThemeProvider` once in the document head so it applies the saved theme be
 | Guide installation | [QuickInstall](https://kit.lockertools.org/quick-install/) opens a dialog. [Setup](https://kit.lockertools.org/setup/) and `bindSetup` carry the selected method into the guide. |
 | Show releases | Feed the same release data to [Journal](https://kit.lockertools.org/journal/) for highlights and [Timeline](https://kit.lockertools.org/timeline/) for the full history. |
 | Integrate Starlight | Connect [DocsHeader and DocsFooter](https://kit.lockertools.org/docs-navigation/) through [Starlight overrides](https://kit.lockertools.org/starlight/). |
+| Index documentation | [llms.txt](https://kit.lockertools.org/llms/) generates a link index from Starlight pages at build time. |
 
-The theme and setup controls work independently. The full product layout links to Locker Room Tools, and [ProductSwitcher](https://kit.lockertools.org/product-switcher/) uses a fixed LRT catalog. Your site supplies the icons, artwork, commands and release data.
+The theme and setup controls work independently. Product footers link to the [LRT directory](https://lockertools.org/products/). Your site supplies its own icon, artwork, commands and release data.
 
 ## License
 

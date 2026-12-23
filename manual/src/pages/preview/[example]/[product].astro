@@ -32,9 +32,14 @@ const notesUrl = (tag: string) => changelog + 'release/' + tag + '/';
     <ThemeProvider />
   </head>
   <body data-pagefind-ignore>
-    {example === 'journal'
-      ? <Journal releases={items} {changelog} {notesUrl} {artwork} />
-      : <Timeline {items} {notesUrl} latestTag={items[0].tag} />}
+    <main>
+      {example === 'journal' ? (
+        <>
+          <h1>{name} release highlights</h1>
+          <Journal releases={items} {changelog} {notesUrl} {artwork} />
+        </>
+      ) : <Timeline {items} {notesUrl} latestTag={items[0].tag} />}
+    </main>
     <script>
       import '../../../sync-theme';
     </script>
@@ -42,5 +47,6 @@ const notesUrl = (tag: string) => changelog + 'release/' + tag + '/';
 </html>
 <style>
   body { margin: 0; color: var(--ink); background: var(--base); font: 450 1rem/1.5 Inter, sans-serif; }
+  main > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
   body :global(*) { box-sizing: border-box; }
 </style>

@@ -44,7 +44,7 @@ jobs:
         run: |
           bash .github/verify-release.sh
           npm pack --ignore-scripts --json > "$RUNNER_TEMP/pack.json"
-          echo "integrity=$(jq -er '.[0].integrity' "$RUNNER_TEMP/pack.json")" >> "$GITHUB_OUTPUT"
+          echo "integrity=$(jq -er '.[].integrity' "$RUNNER_TEMP/pack.json")" >> "$GITHUB_OUTPUT"
           npm publish ./locker-room-tools-web-kit-"${TAG#v}".tgz --ignore-scripts --access public --dry-run
 
   publish:
@@ -67,5 +67,5 @@ jobs:
           EXPECTED: ${{ needs.verify.outputs.integrity }}
         run: |
           npm pack --ignore-scripts --json > "$RUNNER_TEMP/pack.json"
-          test "$(jq -er '.[0].integrity' "$RUNNER_TEMP/pack.json")" = "$EXPECTED"
-          npm publish "./$(jq -er '.[0].filename' "$RUNNER_TEMP/pack.json")" --ignore-scripts --access public --provenance
+          test "$(jq -er '.[].integrity' "$RUNNER_TEMP/pack.json")" = "$EXPECTED"
+          npm publish "./$(jq -er '.[].filename' "$RUNNER_TEMP/pack.json")" --ignore-scripts --access public --provenance

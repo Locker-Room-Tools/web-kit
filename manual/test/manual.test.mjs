@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = path => readFileSync(new URL(path, dist), 'utf8');
-const pages = ['', 'installation/', 'colors/', 'typography/', 'product-switcher/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'setup/', 'worlds-hero/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/'];
+const pages = ['', 'installation/', 'migration/', 'examples/', 'api-reference/', 'colors/', 'typography/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'setup/', 'worlds-hero/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/', 'llms/'];
 const products = ['synapse', 'synod', 'rdt'];
 
 test('the sidebar reaches every article and Pagefind excludes previews', () => {
@@ -13,25 +13,39 @@ test('the sidebar reaches every article and Pagefind excludes previews', () => {
     assert.ok(overview.includes(`href="/${page}"`), page);
     const html = read(page + 'index.html');
     assert.match(html, /<h1 /);
+    assert.match(html, /<footer[^>]*>[\s\S]*?href="https:\/\/lockertools.org\/products\/"[^>]*>All products/);
     assert.ok(html.includes('data-theme-button'));
-    assert.doesNotMatch(html, /noindex/);
+    assert.doesNotMatch(html, /<meta [^>]*noindex/i);
     assert.ok(html.includes(`rel="canonical" href="https://kit.lockertools.org/${page}"`));
   }
   const index = JSON.parse(read('pagefind/pagefind-entry.json'));
   assert.equal(index.languages.en.page_count, pages.length);
 });
 
-test('each preview uses one switcher with its own active product and two scenes', () => {
+test('the former switcher reference leads to the Brand migration notes', () => {
+  assert.ok(read('product-switcher/index.html').includes('href="/product-layout/#brand"'));
+  assert.ok(read('product-layout/index.html').includes('id="brand"'));
+  assert.ok(!read('llms.txt').includes('/product-switcher/'));
+});
+
+test('llms.txt links to each Manual article exactly once with its description', () => {
+  const index = read('llms.txt');
+  assert.ok(index.startsWith('# kit.lockertools.org\n\n## Documentation\n\n'));
+  const links = [...index.matchAll(/^- \[(.+?)\]\((https:\/\/[^)]+)\): (.+)$/gm)];
+  assert.deepEqual(links.map(([, , href]) => href).sort(),
+    pages.map(page => 'https://kit.lockertools.org/' + page).sort());
+  assert.ok(index.includes('- [llms.txt](https://kit.lockertools.org/llms/): Generate a Markdown index'));
+  assert.doesNotMatch(index, /\/preview\/|\/404\/|```/);
+});
+
+test('each preview uses its own product icon and two scenes', () => {
   for (const product of products) {
     const path = `preview/${product}/`;
-    for (const article of ['index.html', 'product-switcher/index.html', 'setup/index.html', 'worlds-hero/index.html']) {
+    for (const article of ['index.html', 'product-layout/index.html', 'setup/index.html', 'worlds-hero/index.html']) {
       assert.ok(read(article).includes(`data-src="/${path}"`), product);
     }
     const html = read(path + 'index.html');
-    assert.equal(html.match(/id="products"/g)?.length, 1);
-    assert.equal(html.match(/aria-current="true"/g)?.length, 1);
-    const active = html.match(/<a [^>]*aria-current="true"[^>]*>([\s\S]*?)<\/a>/);
-    assert.ok(active?.[1].includes(`/products/${product}-app.svg`));
+    assert.ok(html.includes(`/products/${product}-app.svg`));
     assert.ok(html.includes('data-theme-button'));
     for (const theme of ['light', 'dark']) assert.ok(html.includes(`-${theme}.png`));
   }
@@ -83,9 +97,19 @@ test('layout previews follow the selected product and link to its documentation'
     assert.ok(docs.includes('href="' + home + 'docs/" aria-current="true"'));
     assert.ok(docs.includes('aria-label="Product"'));
     for (const example of [overview, docs]) {
-      assert.ok(example.includes('href="' + home + '" aria-current="true"'));
+      assert.doesNotMatch(example, /id="products"|popovertarget="products"/);
+      assert.ok(example.includes('href="' + home + '"'));
+      assert.ok(example.includes('href="https://lockertools.org/products/"'));
       assert.ok(example.includes('href="' + home + 'changelog/"'));
       assert.ok(example.includes('data-theme-button'));
     }
+  }
+});
+
+test('the API reference lists every public package entry point', () => {
+  const { name, exports } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+  const html = read('api-reference/index.html');
+  for (const key of Object.keys(exports)) {
+    assert.ok(html.includes(`>${name}${key.slice(1)}</code>`), key);
   }
 });

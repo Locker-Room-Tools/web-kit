@@ -48,4 +48,4 @@ Run `npm run dev` and open `/theme/` on the default Astro development server. Ch
 
 Move [ThemeProvider](../theme-provider/) into the shared layout's head and add [ThemeButton](../theme-button/) to the header. Import the stylesheet once, then choose your [accent colors](../colors/) and [fonts](../typography/).
 
-For documentation sites, connect the [Starlight overrides](../starlight/). If you use the [product switcher](../product-switcher/#assets), supply its icons locally.
+For documentation sites, connect the [Starlight overrides](../starlight/).

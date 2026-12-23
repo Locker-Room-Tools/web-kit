@@ -1,6 +1,6 @@
 {
   "name": "@locker-room-tools/web-kit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Shared Astro components and theme styles for Locker Room Tools websites and Starlight documentation.",
   "license": "MIT",
   "homepage": "https://kit.lockertools.org/",
@@ -14,6 +14,7 @@
     "NOTICE"
   ],
   "exports": {
+    "./llms": "./src/llms.mjs",
     "./WorldsHero.astro": "./src/WorldsHero.astro",
     "./Setup.astro": "./src/Setup.astro",
     "./setup": "./src/setup.ts",
@@ -21,7 +22,7 @@
     "./Journal.astro": "./src/Journal.astro",
     "./Timeline.astro": "./src/Timeline.astro",
     "./ReleaseMeta.astro": "./src/ReleaseMeta.astro",
-    "./ProductSwitcher.astro": "./src/ProductSwitcher.astro",
+    "./DocsPagination.astro": "./src/DocsPagination.astro",
     "./ThemeButton.astro": "./src/ThemeButton.astro",
     "./ThemeProvider.astro": "./src/ThemeProvider.astro",
     "./theme.css": "./src/theme.css",
@@ -34,6 +35,7 @@
     "dev": "astro dev --root manual",
     "build": "astro build --root manual",
     "preview": "astro preview --root manual",
+    "test:a11y": "node scripts/accessibility.mjs",
     "check:manual": "astro check --root manual",
     "test:manual": "npm run build && node --test manual/test/*.test.mjs",
     "check": "astro check --root test/fixture",
@@ -47,6 +49,8 @@
     "@astrojs/sitemap": "3.7.8",
     "@astrojs/starlight": "0.43.3",
     "astro": "7.5.2",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1",
     "typescript": "6.0.3"
   }
 }

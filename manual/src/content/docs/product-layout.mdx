@@ -4,7 +4,7 @@ description: Share a product header, footer and page metadata across the overvie
 ---
 import Preview from '../../components/Preview.astro';
 
-Use ProductLayout for the overview, changelog and release notes. Switch products below, open the product menu or try the mobile width. Links open the product sites in a new tab.
+Use ProductLayout for the overview, changelog and release notes. Try the mobile width and follow **All products** in the footer to the LRT directory. Links open the product sites in a new tab.
 
 Use Reduced Worlds for product overviews. Pair one landmark with the original mascot in both themes. Essential is the alternative for tight spaces. Keep artwork in the product repository. Skyline belongs on the studio homepage.
 
@@ -19,12 +19,14 @@ Create a local `Brand.astro` for both the overview and the [documentation header
 import Brand from '@locker-room-tools/web-kit/Brand.astro';
 import Lrt from './lrt.svg';
 ---
-<Brand current="synod" name="Synod" icon={import.meta.env.BASE_URL + 'synod.svg'}>
+<Brand name="Synod" icon={import.meta.env.BASE_URL + 'synod.svg'}>
   <Lrt width="57" height="21" aria-hidden="true" />
 </Brand>
 ```
 
-Use one [product switcher](../product-switcher/) per page. Brand includes it and selects the entry identified by `current`.
+The LRT mark links to the studio. The product icon and name link to the local overview. The footer links to the [LRT directory](https://lockertools.org/products/) and GitHub Releases.
+
+Upgrading from 0.1.x? Remove the `current` prop from Brand and any standalone `ProductSwitcher.astro` import and markup. You can delete icons in `public/products/` used only by the old menu.
 
 ## Page wrapper
 

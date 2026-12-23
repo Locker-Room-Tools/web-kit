@@ -60,7 +60,7 @@ Place `ThemeProvider` once in the document head so it applies the saved theme be
 | Integrate Starlight | Connect [DocsHeader and DocsFooter](https://kit.lockertools.org/docs-navigation/) through [Starlight overrides](https://kit.lockertools.org/starlight/). |
 | Index documentation | [llms.txt](https://kit.lockertools.org/llms/) generates a link index from Starlight pages at build time. |
 
-The theme and setup controls work independently. The full product layout links to Locker Room Tools, and [ProductSwitcher](https://kit.lockertools.org/product-switcher/) uses a fixed LRT catalog. Your site supplies the icons, artwork, commands and release data.
+The theme and setup controls work independently. Product footers link to the [LRT directory](https://lockertools.org/products/). Your site supplies its own icon, artwork, commands and release data.
 
 ## License
 

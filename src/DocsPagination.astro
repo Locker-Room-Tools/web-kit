@@ -1,0 +1,15 @@
+---
+import Pagination from '@astrojs/starlight/components/Pagination.astro';
+---
+<Pagination />
+<a class="print:hidden" href="https://lockertools.org/products/">All products ↗</a>
+
+<style>
+  a {
+    align-self: flex-start;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    text-underline-offset: .2em;
+  }
+  a:hover { color: var(--sl-color-text-accent); }
+</style>

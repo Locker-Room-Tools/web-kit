@@ -46,6 +46,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <main><slot /></main>
     <footer>
       <a href="https://lockertools.org/">© Locker Room Tools</a>
+      <a href="https://lockertools.org/products/">All products ↗</a>
       <a href={repo + '/releases'}>Releases ↗</a>
     </footer>
   </body>
@@ -76,7 +77,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
   }
   a:hover, a[aria-current] { color: var(--accent); }
   footer a:hover { text-decoration: underline; }
-  footer { padding-block: 12px; border-top: 1px solid var(--rule); color: var(--sub); }
+  footer { flex-wrap: wrap; gap: 0 1rem; padding-block: 12px; border-top: 1px solid var(--rule); color: var(--sub); }
   footer a { font-size: .84rem; font-weight: 500; }
   @media (max-width: 48rem) {
     nav a:first-child { display: none; }
@@ -86,6 +87,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     nav a:last-of-type { display: none; }
   }
   @media (max-width: 33rem) {
+    footer a:first-child { width: 100%; }
     header { flex-wrap: wrap; }
     nav { width: 100%; justify-content: space-between; }
     nav a:first-child { display: flex; }

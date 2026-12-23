@@ -1,10 +1,10 @@
 ---
 title: Docs navigation
-description: Keep the product menu, search shortcuts and mobile links consistent across Starlight sites.
+description: Keep product links, search shortcuts and mobile links consistent across Starlight sites.
 ---
 import Preview from '../../components/Preview.astro';
 
-DocsHeader holds the product menu, navigation and theme control. The example shows the mobile menu footer below a short guide so you can inspect both at once. Open the linked guide to try the product's own search.
+DocsHeader holds the brand, navigation and theme control. The example shows the mobile menu footer below a short guide so you can inspect both at once. Open the linked guide to try the product's own search.
 
 If the quick start includes a return link, give it the Starlight class `md:sl-hidden`. The desktop header already links to Overview.
 
@@ -44,9 +44,13 @@ export const matches: [string, string][] = [
 
 An exact match appears above the results. Enter follows it. Clearing or changing the query hides a stale match. Each product controls its Pagefind ranking and index.
 
+## Article footer
+
+Set Starlight’s `Pagination` override to `@locker-room-tools/web-kit/DocsPagination.astro` as shown in [Starlight](../starlight/#theme-overrides). It keeps the standard previous and next links and adds **All products** below them on every screen size.
+
 ## Mobile footer
 
-Save this as `src/DocsFooter.astro`. The default slot follows Overview and Changelog.
+Save this as `src/DocsFooter.astro`. The default slot follows Overview, Changelog and All products.
 
 ```astro
 ---
@@ -56,4 +60,4 @@ import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 <Footer><SocialIcons /></Footer>
 ```
 
-Register both adapters in [Starlight](../starlight/#theme-overrides). Check the product menu, a shortcut and the mobile navigation after changing a route.
+Register both adapters in [Starlight](../starlight/#theme-overrides). Check the directory link, a shortcut and the mobile navigation after changing a route.

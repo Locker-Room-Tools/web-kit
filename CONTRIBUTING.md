@@ -22,4 +22,4 @@ For a site integration test, run `npm pack` and install the printed archive in a
 
 Cut `release/vX.Y.Z` from `dev` and open a pull request into `main`. Start urgent fixes from `main` on a `hotfix/` branch. Bring release and hotfix changes back into `dev` after merging.
 
-Follow the [release checklist](RELEASING.md). Merging does not publish to npm or deploy the Manual.
+Follow the [release checklist](RELEASING.md). Pushes to `main` deploy the [Manual](https://kit.lockertools.org/) after checks pass. Publishing to npm requires a separate manual workflow.

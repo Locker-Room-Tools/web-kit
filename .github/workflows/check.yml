@@ -2,9 +2,11 @@ name: Check Web Kit
 
 on:
   workflow_call:
+    inputs:
+      upload_manual:
+        type: boolean
+        default: false
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -25,3 +27,7 @@ jobs:
       - run: npm test
       - run: npm run check:manual
       - run: npm run test:manual
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: inputs.upload_manual && github.ref == 'refs/heads/main'
+        with:
+          path: manual/dist

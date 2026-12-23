@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
+  site: 'https://kit.lockertools.org',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   integrations: [
+    sitemap({ filter: page => !new URL(page).pathname.startsWith('/preview/') }),
     starlight({
       title: 'LRT Web Kit',
       favicon: '/favicon.svg',
@@ -14,7 +17,6 @@ export default defineConfig({
         ThemeProvider: '@locker-room-tools/web-kit/ThemeProvider.astro',
         ThemeSelect: '@locker-room-tools/web-kit/ThemeButton.astro',
       },
-      head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
       sidebar: [
         { label: 'Getting started', items: [{ slug: '', label: 'Overview' }, 'installation'] },
         { label: 'Foundations', items: ['colors', 'typography'] },

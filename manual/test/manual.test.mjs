@@ -14,7 +14,8 @@ test('the sidebar reaches every article and Pagefind excludes previews', () => {
     const html = read(page + 'index.html');
     assert.match(html, /<h1 /);
     assert.ok(html.includes('data-theme-button'));
-    assert.ok(html.includes('noindex, nofollow'));
+    assert.doesNotMatch(html, /noindex/);
+    assert.ok(html.includes(`rel="canonical" href="https://kit.lockertools.org/${page}"`));
   }
   const index = JSON.parse(read('pagefind/pagefind-entry.json'));
   assert.equal(index.languages.en.page_count, pages.length);
@@ -38,6 +39,8 @@ test('each preview uses one switcher with its own active product and two scenes'
 
 test('internal links, fragments and local assets resolve', () => {
   const examples = products.flatMap(id => ['','journal/','timeline/','navigation/'].map(view => `preview/${view}${id}/`));
+  assert.doesNotMatch(read('sitemap-0.xml'), /\/preview\//);
+  for (const page of examples) assert.match(read(page + 'index.html'), /noindex/);
   for (const page of [...pages, ...examples]) {
     const html = read(page + 'index.html');
     for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {

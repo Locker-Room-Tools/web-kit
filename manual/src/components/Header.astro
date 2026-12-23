@@ -1,0 +1,34 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
+import Lrt from '../lrt.svg';
+---
+<div class="manual-bar">
+  <a href={import.meta.env.BASE_URL} aria-label="LRT Web Kit home">
+    <Lrt width="54" height="20" aria-hidden="true" />
+    <span>Web Kit</span>
+  </a>
+  <Search />
+  <ThemeButton />
+</div>
+<script>
+  import '../sync-theme';
+</script>
+<style>
+  .manual-bar, a { display: flex; align-items: center; gap: .85rem; height: 100%; }
+  a {
+    flex: none;
+    color: var(--ink);
+    text-decoration: none;
+    margin-right: auto;
+    font: 560 1rem/1.35 Unbounded, sans-serif;
+    letter-spacing: -.05em;
+  }
+  span { border-left: 1px solid var(--rule); padding-left: .85rem; }
+  @media (max-width: 35rem) {
+    .manual-bar, a { gap: .4rem; }
+    a { font-size: .85rem; }
+    span { padding-left: .5rem; }
+    svg { width: 40px; }
+  }
+</style>

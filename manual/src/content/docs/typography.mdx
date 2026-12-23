@@ -1,0 +1,37 @@
+---
+title: Typography
+description: Use Inter for reading, Unbounded for product titles and pixel lettering in promotional artwork.
+---
+import Wordmark from '../../synapse.svg';
+
+Use Inter throughout documentation. Give product names a distinct voice in the header and on promotional pages.
+
+<div class="not-content specimens">
+  <div><small>Inter · Documentation</small><strong>Connect a coding agent</strong><p>Choose an agent and follow the setup steps.</p></div>
+  <div><small>Unbounded · Product title</small><strong>Synapse</strong></div>
+  <div><small>Pixel lettering · Promotional wordmark</small><Wordmark width="205" /></div>
+</div>
+
+## Font files
+
+Each site supplies its own Inter and Unbounded variable fonts and keeps their SIL Open Font License notices. Match the paths to the location of the site's stylesheet.
+
+```css
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Unbounded;
+  src: url('./fonts/unbounded.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+```
+
+## Wordmarks
+
+Reserve pixel lettering for the LRT mark and promotional artwork. Provide a readable product name for assistive technology. Keep section headings, links and controls in live text.

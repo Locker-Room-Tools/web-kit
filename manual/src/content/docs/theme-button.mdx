@@ -1,0 +1,31 @@
+---
+title: Theme button
+description: Switch between dark and light mode across an LRT website.
+---
+import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
+
+Use the same control in the product header and in documentation. Try this button and watch the one at the top of the page.
+
+<div class="not-content button-example">
+  <span>Dark theme</span>
+  <ThemeButton />
+</div>
+
+## Usage
+
+```astro
+---
+import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
+---
+<ThemeButton />
+```
+
+The button takes no props. Pair it with the [theme provider](../theme-provider/) and load the shared stylesheet. All theme buttons in the same document update together.
+
+## Behavior
+
+The control starts hidden and appears when the script is ready. Toggling it sets `data-theme` on the root element and saves the choice under `lrt-theme` for this origin. If storage is unavailable, the page still changes theme.
+
+## Accessibility
+
+The accessible name is **Dark theme**. The pressed state is true in dark mode. Use Space or Enter to toggle and keep a visible keyboard focus ring around the button.

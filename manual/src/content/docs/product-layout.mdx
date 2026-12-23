@@ -1,0 +1,60 @@
+---
+title: Product layout
+description: Share a product header, footer and page metadata across the overview and release pages.
+---
+import Preview from '../../components/Preview.astro';
+
+Use ProductLayout for the overview, changelog and release notes. Switch products below, open the product menu or try the mobile width. Links open the product sites in a new tab.
+
+Use Reduced Worlds for product overviews. Pair one landmark with the original mascot in both themes. Essential is the alternative for tight spaces. Keep artwork in the product repository. Skyline belongs on the studio homepage.
+
+<Preview />
+
+## Brand
+
+Create a local `Brand.astro` for both the overview and the [documentation header](../docs-navigation/). Supply the pixel wordmark through the default slot. The icon URL also serves as the favicon in this example.
+
+```astro
+---
+import Brand from '@locker-room-tools/web-kit/Brand.astro';
+import Lrt from './lrt.svg';
+---
+<Brand current="synod" name="Synod" icon={import.meta.env.BASE_URL + 'synod.svg'}>
+  <Lrt width="57" height="21" aria-hidden="true" />
+</Brand>
+```
+
+Use one [product switcher](../product-switcher/) per page. Brand includes it and selects the entry identified by `current`.
+
+## Page wrapper
+
+Set Astro's `site` to the canonical production origin. Import your [theme](../colors/) in the local layout and pass the social image tags through the head slot.
+
+```astro
+---
+import Layout from '@locker-room-tools/web-kit/ProductLayout.astro';
+import Brand from './Brand.astro';
+import SocialImage from './SocialImage.astro';
+import './theme.css';
+
+interface Props { title: string; description: string; overview?: boolean }
+---
+<Layout {...Astro.props} name="Synod" icon={import.meta.env.BASE_URL + 'synod.svg'}
+  repo="https://github.com/Locker-Room-Tools/synod">
+  <Brand slot="brand" />
+  <Fragment slot="head">
+    <SocialImage />
+    <slot name="head" />
+  </Fragment>
+  <slot />
+</Layout>
+```
+
+| Input | Effect |
+| --- | --- |
+| `overview` | Selects Overview and sets the Open Graph type to website. Omit for changelog and release articles. |
+| `title`, `description`, `name` | Supply the page title, summary and product name for sharing. |
+| `icon`, `repo` | Provide the favicon and repository URL. Omit the trailing slash on the repository URL. |
+| `home` | Defaults to the Astro base path. For an external preview pass the same root URL ending in a slash to Layout and Brand. |
+
+The default slot goes inside the main landmark. Add [Quick Install](../quick-install/) and [Journal](../journal/) on the overview or [Timeline](../timeline/) on the changelog page.

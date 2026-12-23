@@ -1,0 +1,63 @@
+---
+import Brand from '@locker-room-tools/web-kit/Brand.astro';
+import ProductLayout from '@locker-room-tools/web-kit/ProductLayout.astro';
+import Lrt from '../../lrt.svg';
+import WorldsHero from '@locker-room-tools/web-kit/WorldsHero.astro';
+import Setup from '@locker-room-tools/web-kit/Setup.astro';
+import QuickInstall from '@locker-room-tools/web-kit/QuickInstall.astro';
+import Synapse from '../../synapse.svg';
+import Synod from '../../synod.svg';
+import Rdt from '../../rdt.svg';
+import { products } from '../../products';
+import '../../styles/base.css';
+
+export function getStaticPaths() {
+  return products.map(product => ({ params: { product: product.id }, props: product }));
+}
+
+const { id, name, scene, text } = Astro.props;
+const Wordmark = { synapse: Synapse, synod: Synod, rdt: Rdt }[id];
+const base = import.meta.env.BASE_URL;
+const home = 'https://' + id + '.lockertools.org/';
+const docs = home + 'docs/';
+const repo = 'https://github.com/Locker-Room-Tools/' + (id === 'rdt' ? 'RDT-GO' : id);
+const icon = base + 'products/' + id + '-app.svg';
+const examples = {
+  synapse: [
+    { id: 'fresh', name: 'Install CLI', file: 'Terminal', code: 'uv tool install locker-room-tools-synapse-mcp', hint: 'Requires uv and Python 3.12 or later.' },
+    { id: 'upgrade', name: 'Upgrade CLI', file: 'Terminal', code: 'uv tool upgrade locker-room-tools-synapse-mcp\nsynapse grammars install', hint: 'For existing uv installations.' },
+  ],
+  synod: [
+    { id: 'codex', name: 'Codex', file: 'Terminal', code: 'codex plugin marketplace add Locker-Room-Tools/synod --ref main\ncodex plugin add synod@synod-local', hint: 'Create a role catalog before starting Codex.' },
+    { id: 'claude-code', name: 'Claude Code', file: 'Terminal', code: "claude plugin marketplace add 'Locker-Room-Tools/synod#main'\nclaude plugin install synod@synod-local", hint: 'Create a role catalog before starting Claude Code.' },
+  ],
+  rdt: [
+    { id: 'unix', name: 'macOS / Linux', file: 'Terminal', code: 'curl -fsSLo install.sh https://raw.githubusercontent.com/Locker-Room-Tools/RDT-GO/main/scripts/install.sh && sh install.sh --mcp', hint: 'Review the installer before running it.' },
+    { id: 'windows', name: 'Windows', file: 'PowerShell', code: "& ([scriptblock]::Create((irm -UseBasicParsing 'https://raw.githubusercontent.com/Locker-Room-Tools/RDT-GO/main/scripts/install.ps1'))) -Mcp", hint: 'Review the installer before running it.' },
+  ],
+};
+const background = { synapse: '#e9f4ff, #0b152d', synod: '#fff0f2, #210f21', rdt: '#f3efff, #191332' };
+const world = base + 'worlds/' + scene;
+---
+<ProductLayout {name} {home} {icon} {repo} title={name + ' header preview'} description={text} overview>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <base target="_blank" />
+    <style is:inline set:html={`:root { --accent: var(--${id}); --world-background: light-dark(${background[id]}); }`} />
+  </Fragment>
+  <Brand slot="brand" current={id} {name} {icon} {home}>
+    <Lrt width="57" height="21" aria-hidden="true" />
+  </Brand>
+  <WorldsHero {name} pitch={text} guide={docs} light={world + '-light.png'} dark={world + '-dark.png'} alt="">
+    <Wordmark slot="wordmark" />
+    <QuickInstall product={name} {icon}
+      installation={docs + (id === 'rdt' ? 'install/' : 'installation/')} guide={docs}>
+      <Setup group="install" label="Installation method" options={examples[id]} promo />
+    </QuickInstall>
+  </WorldsHero>
+  <script>
+    import '../../sync-theme';
+    import { bindSetup } from '@locker-room-tools/web-kit/setup';
+    for (const root of document.querySelectorAll<HTMLElement>('[data-setup]')) bindSetup(root);
+  </script>
+</ProductLayout>

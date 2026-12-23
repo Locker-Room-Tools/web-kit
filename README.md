@@ -23,7 +23,7 @@ Pass data and URLs from the site's existing release pipeline. The components nev
 
 Start feature branches from `dev`. Use Conventional Commits and open pull requests back to `dev` for components, the Manual and tests. The checks run on pull requests.
 
-For a release, cut `release/vX.Y.Z` from `dev` and open a pull request into `main`. Merge the release back into `dev` to keep any fixes. Start urgent fixes from `main` on a `hotfix/` branch and bring them back to `dev` after merging. Tags and publication are separate, explicit steps. Merging a pull request does not publish the package or deploy the Manual.
+For a release, cut `release/vX.Y.Z` from `dev` and open a pull request into `main`. Merge the release back into `dev` to keep any fixes. Start urgent fixes from `main` on a `hotfix/` branch and bring them back to `dev` after merging. Tags and publication are separate, explicit steps. The manual Publish Web Kit workflow defaults to a dry run. Merging a pull request does not publish the package or deploy the Manual.
 
 See the [first release checklist](RELEASING.md) for registry access, packaging and site migration.
 

@@ -1,0 +1,3 @@
+@import '@locker-room-tools/web-kit/theme.css';
+
+:root { --accent: light-dark(#5033ad, #c4b5ff); }

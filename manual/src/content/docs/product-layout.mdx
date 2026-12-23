@@ -10,17 +10,21 @@ Use Reduced Worlds for product overviews. Pair one landmark with the original ma
 
 <Preview />
 
+[Run the complete example](../examples/#overview) with all assets and data included.
+
 ## Brand
 
-Create a local `Brand.astro` for both the overview and the [documentation header](../docs-navigation/). Supply the pixel wordmark through the default slot. The icon URL also serves as the favicon in this example.
+Create `src/Brand.astro` for both the overview and the [documentation header](../docs-navigation/). Replace the text in the default slot with your pixel wordmark when available. The icon URL also serves as the favicon in this example.
 
 ```astro
 ---
 import Brand from '@locker-room-tools/web-kit/Brand.astro';
-import Lrt from './lrt.svg';
+export const icon = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="purple"/></svg>'
+);
 ---
-<Brand name="Synod" icon={import.meta.env.BASE_URL + 'synod.svg'}>
-  <Lrt width="57" height="21" aria-hidden="true" />
+<Brand name="Synod" {icon}>
+  LRT
 </Brand>
 ```
 
@@ -35,21 +39,20 @@ Set Astro's `site` to the canonical production origin. Import your [theme](../co
 ```astro
 ---
 import Layout from '@locker-room-tools/web-kit/ProductLayout.astro';
-import Brand from './Brand.astro';
-import SocialImage from './SocialImage.astro';
-import './theme.css';
+import Brand, { icon } from './Brand.astro';
+import '@locker-room-tools/web-kit/theme.css';
 
 interface Props { title: string; description: string; overview?: boolean }
 ---
-<Layout {...Astro.props} name="Synod" icon={import.meta.env.BASE_URL + 'synod.svg'}
+<Layout {...Astro.props} name="Synod" {icon}
   repo="https://github.com/Locker-Room-Tools/synod">
   <Brand slot="brand" />
-  <Fragment slot="head">
-    <SocialImage />
-    <slot name="head" />
-  </Fragment>
+  <slot name="head" slot="head" />
   <slot />
 </Layout>
+<style is:global>
+  :root { --accent: light-dark(#ad0044, #ff85b4); }
+</style>
 ```
 
 | Input | Effect |

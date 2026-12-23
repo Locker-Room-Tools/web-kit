@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = path => readFileSync(new URL(path, dist), 'utf8');
-const pages = ['', 'installation/', 'colors/', 'typography/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'setup/', 'worlds-hero/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/', 'llms/'];
+const pages = ['', 'installation/', 'examples/', 'api-reference/', 'colors/', 'typography/', 'product-layout/', 'docs-navigation/', 'quick-install/', 'setup/', 'worlds-hero/', 'journal/', 'timeline/', 'theme-button/', 'theme-provider/', 'starlight/', 'llms/'];
 const products = ['synapse', 'synod', 'rdt'];
 
 test('the sidebar reaches every article and Pagefind excludes previews', () => {
@@ -103,5 +103,13 @@ test('layout previews follow the selected product and link to its documentation'
       assert.ok(example.includes('href="' + home + 'changelog/"'));
       assert.ok(example.includes('data-theme-button'));
     }
+  }
+});
+
+test('the API reference lists every public package entry point', () => {
+  const { name, exports } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+  const html = read('api-reference/index.html');
+  for (const key of Object.keys(exports)) {
+    assert.ok(html.includes(`>${name}${key.slice(1)}</code>`), key);
   }
 });

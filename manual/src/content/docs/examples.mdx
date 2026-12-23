@@ -1,0 +1,56 @@
+---
+title: Complete example
+description: Build a three-page Astro site with a working installation dialog, guide and changelog.
+---
+import { Code } from '@astrojs/starlight/components';
+import theme from '../../../../test/fixture/src/pages/examples/_theme.css?raw';
+import site from '../../../../test/fixture/src/pages/examples/_site.ts?raw';
+import methods from '../../../../test/fixture/src/pages/examples/_Methods.astro?raw';
+import overview from '../../../../test/fixture/src/pages/examples/index.astro?raw';
+import guide from '../../../../test/fixture/src/pages/examples/docs.astro?raw';
+import history from '../../../../test/fixture/src/pages/examples/changelog.astro?raw';
+
+Start in an empty directory with Node.js 24. This sample uses Astro itself as the example product. It includes the artwork and a small historical release list. You can run it without Starlight or a GitHub token.
+
+```sh
+npm init -y
+npm install astro@^7.5.2 @locker-room-tools/web-kit
+mkdir -p src/pages/examples
+```
+
+Save all six files in `src/pages/examples/`. The leading underscores keep the shared files out of Astro's routes.
+
+## Shared theme and data
+
+The two accent colors follow the active theme. The same records feed the overview and changelog. Replace the sample list with your release source when adapting this site.
+
+<Code code={theme} lang="css" title="_theme.css" />
+<Code code={site} lang="ts" title="_site.ts" />
+
+## Installation methods
+
+Mount this component once on each page that needs it. The dialog omits verification steps. Both pages use the same group so the guide can read the selected method from the URL.
+
+<Code code={methods} lang="astro" title="_Methods.astro" />
+
+## Overview
+
+<Code code={overview} lang="astro" title="index.astro" />
+
+## Guide
+
+<Code code={guide} lang="astro" title="docs.astro" />
+
+## Changelog
+
+<Code code={history} lang="astro" title="changelog.astro" />
+
+## Try it
+
+Run `npx astro dev` and open `/examples/` on the printed local origin.
+
+1. Choose **Install**, then **pnpm** and **Continue setup**. The guide opens with `?install=pnpm` and shows the pnpm command. Expand **Check**.
+2. Change the theme, follow **Overview**, then **Full changelog**. The theme persists and both releases appear.
+3. Disable JavaScript and reload the overview. **Install** now links directly to the guide with both commands visible.
+
+See the [API reference](../api-reference/) for optional props and slots.

@@ -1,0 +1,20 @@
+---
+import ProductLayout from '@locker-room-tools/web-kit/ProductLayout.astro';
+import WorldsHero from '@locker-room-tools/web-kit/WorldsHero.astro';
+import QuickInstall from '@locker-room-tools/web-kit/QuickInstall.astro';
+import Journal from '@locker-room-tools/web-kit/Journal.astro';
+import Methods from './_Methods.astro';
+import { home, icon, name, notesUrl, releases, repo, tile } from './_site';
+
+const guide = home + 'docs/';
+const pitch = 'Build a site with Astro.';
+---
+<ProductLayout {home} {icon} {name} {repo} title={name} description={pitch} overview>
+  <a slot="brand" href={home} style="color: var(--ink)">{name}</a>
+  <WorldsHero {name} {pitch} {guide} light={tile('#5033ad')} dark={tile('#c4b5ff')} alt="">
+    <QuickInstall product={name} {icon} installation={guide + '#install'} {guide}>
+      <Methods promo />
+    </QuickInstall>
+  </WorldsHero>
+  <Journal {releases} {notesUrl} changelog={home + 'changelog/'} />
+</ProductLayout>

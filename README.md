@@ -2,7 +2,7 @@
 
 Astro components for product pages, installation guides and changelogs. Use the same theme across a landing page and Starlight documentation, or import just the components you need.
 
-[npm](https://www.npmjs.com/package/@locker-room-tools/web-kit) · [Component manual](https://kit.lockertools.org/) · [Issues](https://github.com/Locker-Room-Tools/web-kit/issues)
+[npm](https://www.npmjs.com/package/@locker-room-tools/web-kit) · [Component manual](https://kit.lockertools.org/) · [Examples](https://kit.lockertools.org/examples/) · [API reference](https://kit.lockertools.org/api-reference/) · [Issues](https://github.com/Locker-Room-Tools/web-kit/issues)
 
 ## [Install](https://kit.lockertools.org/installation/)
 

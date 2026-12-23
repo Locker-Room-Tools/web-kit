@@ -1,0 +1,9 @@
+---
+import ProductLayout from '@locker-room-tools/web-kit/ProductLayout.astro';
+import Timeline from '@locker-room-tools/web-kit/Timeline.astro';
+import { home, icon, name, notesUrl, releases, repo } from './_site';
+---
+<ProductLayout {home} {icon} {name} {repo} title="Astro changelog" description="Selected releases">
+  <a slot="brand" href={home} style="color: var(--ink)">{name}</a>
+  <Timeline items={releases} {notesUrl} latestTag={releases[0]?.tag} />
+</ProductLayout>

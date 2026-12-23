@@ -13,7 +13,6 @@
   font-display: swap;
 }
 :root {
-  --accent: var(--synapse);
   --synapse: light-dark(#074aca, #80caff);
   --synod: light-dark(#ad0044, #ff85b4);
   --rdt: light-dark(#6824c4, #d2a4ff);

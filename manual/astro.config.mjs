@@ -13,6 +13,7 @@ export default defineConfig({
     sitemap({ filter: page => !new URL(page).pathname.startsWith('/preview/') }),
     starlight({
       title: 'LRT Web Kit',
+      expressiveCode: { defaultProps: { wrap: true } },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/manual.css'],
       components: {

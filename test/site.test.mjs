@@ -14,7 +14,8 @@ test('theme initialization precedes the body and the toggle starts hidden', () =
 const examples = readFileSync('test/fixture/dist/releases/index.html', 'utf8');
 
 test('Quick Install preserves base-prefixed links and the product slot', () => {
-  assert.match(examples, /<a [^>]*href="\/preview\/install\/"[^>]*aria-controls="quick-install"/);
+  assert.match(examples, /<a [^>]*href="\/preview\/install\/"[^>]*>/);
+  assert.doesNotMatch(examples, /aria-haspopup="dialog"/);
   assert.match(examples, /<dialog id="quick-install" aria-labelledby="install-title"/);
   assert.match(examples, /All install methods →/);
   assert.match(examples, /Continue setup →/);

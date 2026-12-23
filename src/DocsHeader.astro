@@ -10,7 +10,7 @@ const { matches = [], active = true, home = import.meta.env.BASE_URL } = Astro.p
 ---
 <div class="docs-header">
   <slot name="brand" />
-  <nav aria-label="Main" class="sl-hidden md:sl-flex">
+  <nav aria-label="Product pages" class="sl-hidden md:sl-flex">
     <a href={home}>Overview</a>
     <a href={home + 'docs/'} aria-current={active ? 'true' : undefined}>Docs</a>
     <a href={home + 'changelog/'}>Changelog</a>
@@ -23,6 +23,8 @@ const { matches = [], active = true, home = import.meta.env.BASE_URL } = Astro.p
 </div>
 
 <script>
+  import './search-label';
+
   const search = document.querySelector('.docs-header site-search');
   if (search) {
     const matches = new Map<string, string>(JSON.parse(search.closest<HTMLElement>('[data-matches]')!.dataset.matches!));

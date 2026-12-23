@@ -45,7 +45,7 @@ const world = base + 'worlds/' + scene;
     <base target="_blank" />
     <style is:inline set:html={`:root { --accent: var(--${id}); --world-background: light-dark(${background[id]}); }`} />
   </Fragment>
-  <Brand slot="brand" current={id} {name} {icon} {home}>
+  <Brand slot="brand" {name} {icon} {home}>
     <Lrt width="57" height="21" aria-hidden="true" />
   </Brand>
   <WorldsHero {name} pitch={text} guide={docs} light={world + '-light.png'} dark={world + '-dark.png'} alt="">

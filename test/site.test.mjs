@@ -4,17 +4,6 @@ import test from 'node:test';
 
 const html = readFileSync('test/fixture/dist/index.html', 'utf8');
 
-test('only the current product uses the local base and all icons stay site-owned', () => {
-  assert.equal(html.match(/aria-current="true"/g)?.length, 1);
-  assert.match(html, /href="\/preview\/" aria-current="true"/);
-  assert.ok(html.includes('href="https://synod.lockertools.org/"'));
-  assert.ok(html.includes('href="https://rdt.lockertools.org/"'));
-  assert.ok(html.includes('href="https://lockertools.org/products/"'));
-  for (const id of ['synod', 'synapse', 'sifilis', 'rdt']) {
-    assert.ok(html.includes(`src="/preview/products/${id}-app.svg"`), id);
-  }
-});
-
 test('theme initialization precedes the body and the toggle starts hidden', () => {
   const head = html.split('</head>')[0];
   assert.ok(head.includes('prefers-color-scheme'));
@@ -65,7 +54,9 @@ test('product pages preserve social metadata, landmarks and the deployment prefi
   assert.ok(layout.includes('href="/preview/changelog/" aria-current="page"'));
   assert.ok(layout.includes('href="https://github.com/Locker-Room-Tools/synod/releases"'));
   assert.match(layout, /<main[^>]*>\s*<h1>Changes/);
-  assert.equal(layout.match(/id="products"/g)?.length, 1);
+  assert.match(layout, /<header[^>]*>[\s\S]*?href="\/preview\/"[^>]*><img/);
+  assert.doesNotMatch(layout, /id="products"|popovertarget="products"|\/preview\/products\//);
+  assert.match(layout, /<footer[^>]*>[\s\S]*?href="https:\/\/lockertools.org\/products\/"[^>]*>All products/);
 });
 
 test('docs slots, shortcuts and mobile links survive a non-root base', () => {
@@ -75,7 +66,7 @@ test('docs slots, shortcuts and mobile links survive a non-root base', () => {
   assert.ok(!main.includes('aria-current'));
   const matches = main.match(/data-matches="([^"]+)"/)[1];
   assert.deepEqual(JSON.parse(matches.replaceAll('&quot;', '"')), [['quick start', 'docs/']]);
-  assert.match(main, /aria-label="Product"[\s\S]*href="\/preview\/"[\s\S]*href="\/preview\/changelog\/"[\s\S]*Product links/);
+  assert.match(main, /aria-label="Product"[\s\S]*href="\/preview\/"[\s\S]*href="\/preview\/changelog\/"[\s\S]*All products[\s\S]*Product links/);
 });
 
 const setup = readFileSync('test/fixture/dist/setup/index.html', 'utf8');

@@ -1,19 +1,16 @@
 ---
-import type { ComponentProps } from 'astro/types';
-import ProductSwitcher from './ProductSwitcher.astro';
-
-interface Props extends ComponentProps<typeof ProductSwitcher> {
+interface Props {
+  home?: string;
   name: string;
   icon: string;
 }
-const { current, name, icon, home = import.meta.env.BASE_URL } = Astro.props;
+const { name, icon, home = import.meta.env.BASE_URL } = Astro.props;
 ---
 <div class="brand">
   <a href="https://lockertools.org/" aria-label="Locker Room Tools home">
     <slot />
   </a>
   <a href={home}><img src={icon} width="29" height="29" alt="" />{name}</a>
-  <ProductSwitcher {current} {home} />
 </div>
 
 <style>

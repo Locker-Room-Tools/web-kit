@@ -22,7 +22,7 @@
     "./Journal.astro": "./src/Journal.astro",
     "./Timeline.astro": "./src/Timeline.astro",
     "./ReleaseMeta.astro": "./src/ReleaseMeta.astro",
-    "./ProductSwitcher.astro": "./src/ProductSwitcher.astro",
+    "./DocsPagination.astro": "./src/DocsPagination.astro",
     "./ThemeButton.astro": "./src/ThemeButton.astro",
     "./ThemeProvider.astro": "./src/ThemeProvider.astro",
     "./theme.css": "./src/theme.css",

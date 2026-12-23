@@ -5,6 +5,7 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
   site: 'https://kit.lockertools.org',
+  redirects: { '/product-switcher': '/product-layout/#brand' },
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   integrations: [
@@ -15,6 +16,7 @@ export default defineConfig({
       favicon: '/favicon.svg',
       customCss: ['./src/styles/manual.css'],
       components: {
+        Pagination: '@locker-room-tools/web-kit/DocsPagination.astro',
         Header: './src/components/Header.astro',
         ThemeProvider: '@locker-room-tools/web-kit/ThemeProvider.astro',
         ThemeSelect: '@locker-room-tools/web-kit/ThemeButton.astro',
@@ -23,7 +25,7 @@ export default defineConfig({
         { label: 'Getting started', items: [{ slug: '', label: 'Overview' }, 'installation'] },
         { label: 'Foundations', items: ['colors', 'typography'] },
         { label: 'Layouts', items: ['product-layout', 'worlds-hero', 'docs-navigation'] },
-        { label: 'Components', items: ['product-switcher', 'quick-install', 'setup', 'journal', 'timeline', 'theme-button', 'theme-provider'] },
+        { label: 'Components', items: ['quick-install', 'setup', 'journal', 'timeline', 'theme-button', 'theme-provider'] },
         { label: 'Integration', items: ['starlight', 'llms'] },
       ],
     }),

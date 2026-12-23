@@ -14,6 +14,8 @@ npm install @locker-room-tools/web-kit
 
 Starlight is optional. Import each component from its own `.astro` path.
 
+Upgrading from 0.1.1? See the [migration guide](https://kit.lockertools.org/migration/) and [changelog](https://github.com/Locker-Room-Tools/web-kit/blob/main/CHANGELOG.md).
+
 ## Try the theme switcher
 
 Save this as `src/pages/theme.astro` and open `/theme` in your dev server. The page starts with your system theme. Toggle it and reload to check that your choice persists.

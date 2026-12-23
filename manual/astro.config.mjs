@@ -23,7 +23,7 @@ export default defineConfig({
         ThemeSelect: '@locker-room-tools/web-kit/ThemeButton.astro',
       },
       sidebar: [
-        { label: 'Getting started', items: [{ slug: '', label: 'Overview' }, 'installation'] },
+        { label: 'Getting started', items: [{ slug: '', label: 'Overview' }, 'installation', 'examples', 'api-reference'] },
         { label: 'Foundations', items: ['colors', 'typography'] },
         { label: 'Layouts', items: ['product-layout', 'worlds-hero', 'docs-navigation'] },
         { label: 'Components', items: ['quick-install', 'setup', 'journal', 'timeline', 'theme-button', 'theme-provider'] },

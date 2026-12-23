@@ -1,0 +1,28 @@
+---
+import ThemeProvider from '@locker-room-tools/web-kit/ThemeProvider.astro';
+import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
+import Methods from './_Methods.astro';
+import { home } from './_site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Install Astro</title>
+    <ThemeProvider />
+  </head>
+  <body>
+    <a href={home}>Overview</a>
+    <ThemeButton />
+    <main>
+      <h1 id="install">Install Astro</h1>
+      <Methods />
+    </main>
+  </body>
+</html>
+<style>
+  body { margin: 2rem auto; padding: 0 1rem; max-width: 42rem;
+    background: var(--base); color: var(--ink); font-family: system-ui; }
+  a { color: var(--accent); }
+</style>

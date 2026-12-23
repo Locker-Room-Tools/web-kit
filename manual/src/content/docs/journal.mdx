@@ -10,6 +10,8 @@ Use a short headline that explains the change without repeating the version. Kee
 
 <Preview example="journal" />
 
+[Run the complete example](../examples/#overview) with all assets and data included.
+
 ## Usage
 
 Pass the site's newest-first list and the same link builder used by [Timeline](../timeline/). Keep selection of local artwork in the site.
@@ -17,14 +19,13 @@ Pass the site's newest-first list and the same link builder used by [Timeline](.
 ```astro
 ---
 import Journal from '@locker-room-tools/web-kit/Journal.astro';
-import { stable, changelog, notesUrl } from '../releases';
-
-const art = import.meta.glob<() => astroHTML.JSX.Element>(
-  '../art/*.astro', { eager: true, import: 'default' }
-);
+const releases = [{
+  tag: 'astro@5.0.0', date: '2024-12-03', when: 'Dec 3, 2024',
+  title: 'Content Layer', summary: 'Load content from local or remote sources.',
+}];
+const notesUrl = (tag: string) => 'https://github.com/withastro/astro/releases/tag/' + encodeURIComponent(tag);
 ---
-<Journal releases={stable} {notesUrl} {changelog}
-  artwork={art['../art/' + stable[0]?.tag + '.astro']} />
+<Journal {releases} {notesUrl} changelog="https://github.com/withastro/astro/releases" />
 ```
 
 ## Props

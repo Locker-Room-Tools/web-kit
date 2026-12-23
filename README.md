@@ -2,9 +2,9 @@
 
 Astro components for product pages, installation guides and changelogs. Use the same theme across a landing page and Starlight documentation, or import just the components you need.
 
-[npm](https://www.npmjs.com/package/@locker-room-tools/web-kit) · [Component manual](https://github.com/Locker-Room-Tools/web-kit/tree/main/manual/src/content/docs) · [Issues](https://github.com/Locker-Room-Tools/web-kit/issues)
+[npm](https://www.npmjs.com/package/@locker-room-tools/web-kit) · [Component manual](https://kit.lockertools.org/) · [Issues](https://github.com/Locker-Room-Tools/web-kit/issues)
 
-## Install
+## [Install](https://kit.lockertools.org/installation/)
 
 In an Astro project with `astro@^7.5.2`, run
 
@@ -54,12 +54,12 @@ Place `ThemeProvider` once in the document head so it applies the saved theme be
 
 | Task | Components and examples |
 | --- | --- |
-| Build a product page | [ProductLayout](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/product-layout.mdx) supplies navigation and metadata. [WorldsHero](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/worlds-hero.mdx) pairs a pitch with your own light and dark images. |
-| Guide installation | [QuickInstall](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/quick-install.mdx) opens a dialog. [Setup](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/setup.mdx) and `bindSetup` carry the selected method into the guide. |
-| Show releases | Feed the same release data to [Journal](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/journal.mdx) for highlights and [Timeline](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/timeline.mdx) for the full history. |
-| Integrate Starlight | Connect [DocsHeader and DocsFooter](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/docs-navigation.mdx) through [Starlight overrides](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/starlight.md). |
+| Build a product page | [ProductLayout](https://kit.lockertools.org/product-layout/) supplies navigation and metadata. [WorldsHero](https://kit.lockertools.org/worlds-hero/) pairs a pitch with your own light and dark images. |
+| Guide installation | [QuickInstall](https://kit.lockertools.org/quick-install/) opens a dialog. [Setup](https://kit.lockertools.org/setup/) and `bindSetup` carry the selected method into the guide. |
+| Show releases | Feed the same release data to [Journal](https://kit.lockertools.org/journal/) for highlights and [Timeline](https://kit.lockertools.org/timeline/) for the full history. |
+| Integrate Starlight | Connect [DocsHeader and DocsFooter](https://kit.lockertools.org/docs-navigation/) through [Starlight overrides](https://kit.lockertools.org/starlight/). |
 
-The theme and setup controls work independently. The full product layout links to Locker Room Tools, and [ProductSwitcher](https://github.com/Locker-Room-Tools/web-kit/blob/main/manual/src/content/docs/product-switcher.mdx) uses a fixed LRT catalog. Your site supplies the icons, artwork, commands and release data.
+The theme and setup controls work independently. The full product layout links to Locker Room Tools, and [ProductSwitcher](https://kit.lockertools.org/product-switcher/) uses a fixed LRT catalog. Your site supplies the icons, artwork, commands and release data.
 
 ## License
 

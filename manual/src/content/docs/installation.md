@@ -1,77 +1,51 @@
 ---
-title: Local installation
-description: Install the Astro package from a local archive and verify the site.
+title: Installation
+description: Install LRT Web Kit from npm and try the theme switcher in Astro.
 ---
-Use Node.js 24 and npm. Use a local archive to test a site without any registry credentials.
-
-## Pack the kit
-
-Run these commands in the Web Kit repository.
+Use Node.js 24 and an Astro project with `astro@^7.5.2`. Starlight is optional. Run this in the directory containing your site's `package.json`.
 
 ```sh
-npm ci
-npm run check
-npm test
-npm pack
+npm install @locker-room-tools/web-kit
 ```
 
-The archive contains the exported components, CSS, package metadata, README, MIT license and original notice. The Manual and brand assets stay outside it.
+## Try the theme switcher
 
-## Install in a local site
-
-In a disposable copy of a product's `site/` directory, replace the path with the archive printed by `npm pack`.
-
-```sh
-npm install /path/to/locker-room-tools-web-kit-X.Y.Z.tgz
-```
-
-Keep the resulting local file reference out of public branches. A clean checkout on another machine cannot resolve that path.
-
-## Add the theme
-
-Import the shared styles at the top of the site's stylesheet. Set a [product accent](../colors/) for each theme and provide [local fonts](../typography/).
-
-```css
-@import '@locker-room-tools/web-kit/theme.css';
-
-:root { --accent: #ff85b4; }
-:root[data-theme='light'] { --accent: #ad0044; }
-```
-
-## Connect the header
-
-Use the provider once in the head. This example assumes the layout lives next to the site's `theme.css`. Supply [the four local icons](../product-switcher/#assets) before rendering the menu.
+Create `src/pages/theme.astro`. This example uses system fonts and works without any product artwork.
 
 ```astro
 ---
-import ProductSwitcher from '@locker-room-tools/web-kit/ProductSwitcher.astro';
-import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
 import ThemeProvider from '@locker-room-tools/web-kit/ThemeProvider.astro';
-import './theme.css';
+import ThemeButton from '@locker-room-tools/web-kit/ThemeButton.astro';
+import '@locker-room-tools/web-kit/theme.css';
 ---
+<!doctype html>
 <html lang="en">
   <head>
-    <title>Synod</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Theme preview</title>
     <ThemeProvider />
   </head>
   <body>
-    <header>
-      Synod
-      <ProductSwitcher current="synod" />
-      <ThemeButton />
-    </header>
-    <slot />
+    <h1>Theme preview</h1>
+    <ThemeButton />
   </body>
 </html>
+
+<style>
+  body {
+    --accent: light-dark(#074aca, #80caff);
+    background: var(--base);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+  }
+</style>
 ```
 
-## Verify the site
+Run `npm run dev` and open `/theme/` on the default Astro development server. Change the theme and reload. Your choice should persist.
 
-Connect the [Starlight theme controls](../starlight/) and run the site's checks.
+## Integrate with your site
 
-```sh
-npm run check
-npm test
-```
+Move [ThemeProvider](../theme-provider/) into the shared layout's head and add [ThemeButton](../theme-button/) to the header. Import the stylesheet once, then choose your [accent colors](../colors/) and [fonts](../typography/).
 
-Open the overview, change the theme, visit the docs and reload. The same theme should remain selected. Open the product switcher on the changelog and check that the current product leads back to the local overview.
+For documentation sites, connect the [Starlight overrides](../starlight/). If you use the [product switcher](../product-switcher/#assets), supply its icons locally.

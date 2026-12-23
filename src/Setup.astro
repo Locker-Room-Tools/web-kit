@@ -49,7 +49,7 @@ if (!group.trim() || !options.length || options.some(option => !option.id.trim()
 
 <style>
   .setup { margin-top: .6rem; font: 450 .9rem/1.5 Inter, sans-serif; color: var(--ink); }
-  [hidden], .setup:has([role="group"]:not([hidden])) .fallback { display: none; }
+  .setup [hidden], .setup:has([role="group"]:not([hidden])) .fallback { display: none; }
   [role="group"] { display: flex; flex-wrap: wrap; gap: 0 1.05rem; border-bottom: 1px solid var(--rule); margin-bottom: .7rem; }
   button, summary { cursor: pointer; color: var(--sub); font: 560 .85rem/1.5 Inter, sans-serif; }
   button { background: transparent; padding: 0; border: none; min-height: 44px; }

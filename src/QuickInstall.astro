@@ -7,7 +7,7 @@ interface Props {
 }
 const { product, icon, installation, guide } = Astro.props;
 ---
-<a class="trigger" href={installation} aria-haspopup="dialog" aria-controls="quick-install">
+<a class="trigger" data-quick-install href={installation}>
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
   </svg>
@@ -28,12 +28,16 @@ const { product, icon, installation, guide } = Astro.props;
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('#quick-install')!;
-  const trigger = document.querySelector<HTMLAnchorElement>('a[aria-controls="quick-install"]')!;
-  trigger.addEventListener('click', event => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
-    event.preventDefault();
-    dialog.showModal();
-  });
+  const trigger = document.querySelector<HTMLAnchorElement>('[data-quick-install]')!;
+  if (typeof dialog.showModal === 'function') {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', dialog.id);
+    trigger.addEventListener('click', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+  }
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();

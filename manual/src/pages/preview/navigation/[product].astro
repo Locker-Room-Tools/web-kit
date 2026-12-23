@@ -50,12 +50,12 @@ const repo = 'https://github.com/Locker-Room-Tools/' + (id === 'rdt' ? 'RDT-GO' 
   :root { --sl-nav-height: 3.875rem; }
   body { margin: 0; color: var(--ink); background: var(--base); font: 450 1rem/1.5 Inter, sans-serif; }
   header { height: var(--sl-nav-height); padding-inline: 3vw; border-bottom: 1px solid var(--rule); }
-  header :global(nav[aria-label=Main]) { display: flex; }
+  header :global(nav) { display: flex; }
   main { padding: 2rem 6vw; }
   h1 { margin: 0; }
   p { color: var(--sub); }
   a { color: var(--accent); text-decoration: none; font-weight: 580; }
   a:hover { text-decoration: underline; }
   footer { margin: 0 6vw; }
-  @media (max-width: 35rem) { header :global(nav[aria-label=Main]) { display: none; } }
+  @media (max-width: 50rem) { header :global(nav) { display: none; } }
 </style>

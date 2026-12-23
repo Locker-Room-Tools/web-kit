@@ -33,6 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <slot name="head" />
   </head>
   <body>
+    <a class="skip" href="#main" target="_self">Skip to content</a>
     <header>
       <slot name="brand" />
       <nav aria-label="Main">
@@ -43,7 +44,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         <ThemeButton />
       </nav>
     </header>
-    <main><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <footer>
       <a href="https://lockertools.org/">© Locker Room Tools</a>
       <a href="https://lockertools.org/products/">All products ↗</a>
@@ -76,6 +77,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     font-size: .94rem;
   }
   a:hover, a[aria-current] { color: var(--accent); }
+  a[aria-current] { text-decoration: underline; text-underline-offset: .35em; }
+  .skip { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; padding-inline: 1rem; background: var(--base); }
+  .skip:not(:focus) { clip-path: inset(50%); }
   footer a:hover { text-decoration: underline; }
   footer { flex-wrap: wrap; gap: 0 1rem; padding-block: 12px; border-top: 1px solid var(--rule); color: var(--sub); }
   footer a { font-size: .84rem; font-weight: 500; }

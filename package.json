@@ -35,6 +35,7 @@
     "dev": "astro dev --root manual",
     "build": "astro build --root manual",
     "preview": "astro preview --root manual",
+    "test:a11y": "node scripts/accessibility.mjs",
     "check:manual": "astro check --root manual",
     "test:manual": "npm run build && node --test manual/test/*.test.mjs",
     "check": "astro check --root test/fixture",
@@ -48,6 +49,8 @@
     "@astrojs/sitemap": "3.7.8",
     "@astrojs/starlight": "0.43.3",
     "astro": "7.5.2",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1",
     "typescript": "6.0.3"
   }
 }

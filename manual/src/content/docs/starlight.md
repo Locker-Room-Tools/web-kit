@@ -11,6 +11,7 @@ Create the [header and footer adapters](../docs-navigation/) first. Merge these 
 ```js
 starlight({
   title: 'Synod',
+  expressiveCode: { defaultProps: { wrap: true } },
   customCss: ['./src/theme.css', './src/docs.css'],
   components: {
     Pagination: '@locker-room-tools/web-kit/DocsPagination.astro',
